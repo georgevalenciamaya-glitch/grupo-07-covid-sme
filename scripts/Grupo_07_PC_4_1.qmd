@@ -31,11 +31,11 @@ execute:
 **Curso:** Sistematización y métodos estadísticos  
 **Docente:** Dr. Castro López, Segundo Vicente
 
-## 1. Pregunta y procedimiento de la clase
+## 1. Pregunta y procedimiento
 
 ¿Qué perfiles de edad y signos vitales se pueden reconocer en los registros de COVID-19? Se aplican agrupamiento jerárquico, k-means y una representación mediante componentes principales (PCA).
 
-La clase del sábado 21 de noviembre de 2026 corresponde a la PC 4.1. Alrededor de **00:41:09**, el docente indica revisar la base asignada al grupo y utilizarla si permite desarrollar el procedimiento, con interpretación de los resultados. Por eso se utiliza **covid_19.csv**, la base del grupo 07.
+Se utiliza la base covid_19.csv, asignada al grupo 07.
 
 Se seleccionan cuatro variables numéricas: edad, saturación de oxígeno, temperatura y presión arterial media. El análisis describe similitudes en estas mediciones. No se utilizan el fallecimiento, los días de hospitalización ni las puntuaciones de severidad para construir los grupos.
 
@@ -94,7 +94,7 @@ kable(data.frame(Registros = nrow(covid), Columnas = ncol(covid)),
 
 La base tiene `r nrow(covid)` registros y `r ncol(covid)` columnas. Tener un número en una celda no garantiza que sea una medición disponible: el archivo contiene indicadores que señalan si cada signo vital fue medido. Estos indicadores se revisan antes de calcular distancias.
 
-### 2.1. Mediciones disponibles y valores excluidos
+### Mediciones disponibles y valores excluidos
 
 Se respeta la categoría “Sí” en cada indicador de medición. Además, se consideran no utilizables las saturaciones menores o iguales a cero o superiores a 100, las temperaturas menores o iguales a cero y las presiones medias menores o iguales a cero. Son reglas básicas de revisión para este ejercicio; no sustituyen una auditoría del registro clínico.
 
@@ -141,13 +141,13 @@ kable(flujo, col.names = c("Situación", "Registros"),
       caption = "Formación de la muestra analítica")
 ```
 
-**Interpretación.** Hay `r sum(completos_banderas)` registros con las tres mediciones declaradas disponibles. La revisión de los valores excluye un registro adicional, cuya temperatura es −17,78. Finalmente se analizan **`r nrow(analisis)` registros**, con cuatro variables completas, y se excluyen `r sum(!incluidos)`.
+Interpretación. Hay `r sum(completos_banderas)` registros con las tres mediciones declaradas disponibles. La revisión de los valores excluye un registro adicional, cuya temperatura es −17,78. Finalmente se analizan `r nrow(analisis)` registros, con cuatro variables completas, y se excluyen `r sum(!incluidos)`.
 
 Las exclusiones por variable se solapan, de modo que no se deben sumar como si fueran registros diferentes. Los valores no se reemplazan por ceros ni por promedios, y el CSV original se conserva. También se mantienen los extremos positivos que pasan estas reglas; la solución puede ser sensible a ellos.
 
 ## 3. Estandarización y distancias
 
-### 3.1. Comparación de las escalas
+### Comparación de las escalas
 
 La edad y los signos vitales tienen escalas diferentes. Se resta la media y se divide por la desviación estándar muestral de cada variable:
 
@@ -166,9 +166,9 @@ kable(head(escalado), digits = 2,
       caption = "Los mismos registros después de estandarizar")
 ```
 
-**Lectura.** Un valor estandarizado positivo está por encima de la media de los registros incluidos; uno negativo está por debajo. Los nombres de fila permiten identificar su posición en el CSV original, pero no entran como una variable del modelo.
+Lectura. Un valor estandarizado positivo está por encima de la media de los registros incluidos; uno negativo está por debajo. Los nombres de fila permiten identificar su posición en el CSV original, pero no entran como una variable del modelo.
 
-### 3.2. Distancia euclidiana
+### Distancia euclidiana
 
 ```{r}
 #| label: distancias
@@ -182,9 +182,9 @@ Una distancia pequeña indica mayor similitud conjunta en las cuatro variables. 
 
 ## 4. Elección del número de grupos
 
-Se prueban de uno a ocho grupos. La **WSS** mide la suma de cuadrados de las distancias de los registros a sus centros. La curva del codo ayuda a identificar cuándo disminuye el beneficio de añadir grupos.
+Se prueban de uno a ocho grupos. La WSS mide la suma de cuadrados de las distancias de los registros a sus centros. La curva del codo ayuda a identificar cuándo disminuye el beneficio de añadir grupos.
 
-Se añade la **silueta media** para examinar la separación: valores próximos a 1 indican mayor separación y valores próximos a 0 indican solapamiento. Un valor negativo señala un registro más próximo, en promedio, a otro grupo. La silueta no se define para un solo grupo; por eso aparece NA en k = 1.
+Se añade la silueta media para examinar la separación: valores próximos a 1 indican mayor separación y valores próximos a 0 indican solapamiento. Un valor negativo señala un registro más próximo, en promedio, a otro grupo. La silueta no se define para un solo grupo; por eso aparece NA en k = 1.
 
 ```{r}
 #| label: evaluar-grupos
@@ -213,13 +213,13 @@ ggplot(evaluacion, aes(k, WSS)) +
   labs(x = "Número de grupos (k)", y = "Suma de cuadrados interna (WSS)")
 ```
 
-**Decisión.** Se conservan **`r k_elegido` grupos**. La WSS pasa de `r numero(wss[4])` con cuatro grupos a `r numero(wss[5])` con cinco, y a `r numero(wss[6])` con seis. El beneficio adicional se reduce después de cinco grupos.
+Decisión. Se conservan `r k_elegido` grupos. La WSS pasa de `r numero(wss[4])` con cuatro grupos a `r numero(wss[5])` con cinco, y a `r numero(wss[6])` con seis. El beneficio adicional se reduce después de cinco grupos.
 
 La silueta media con cinco grupos es `r numero(siluetas[5], 3)`, la mayor entre las soluciones evaluadas. Sin embargo, su diferencia con otras soluciones es pequeña y la separación es limitada. Se considera una elección exploratoria, no evidencia de cinco categorías clínicas naturales.
 
 ## 5. Agrupamiento jerárquico
 
-Se utiliza **Ward.D2**, que fusiona grupos buscando minimizar el aumento de variación dentro de ellos. Se corta el árbol en el mismo número de grupos para comparar ambos métodos.
+Se utiliza Ward.D2, que fusiona grupos buscando minimizar el aumento de variación dentro de ellos. Se corta el árbol en el mismo número de grupos para comparar ambos métodos.
 
 ```{r}
 #| label: dendrograma
@@ -233,7 +233,7 @@ plot(arbol, labels = FALSE, hang = -1,
 rect.hclust(arbol, k = k_elegido, border = "#246D9A")
 ```
 
-**Cómo se lee.** Cada extremo inferior representa un registro. Las ramas indican las uniones sucesivas; las uniones altas representan fusiones de mayor costo según Ward. Los rectángulos muestran el corte elegido. El eje horizontal es el orden del árbol, no un tiempo de seguimiento.
+Cómo se lee. Cada extremo inferior representa un registro. Las ramas indican las uniones sucesivas; las uniones altas representan fusiones de mayor costo según Ward. Los rectángulos muestran el corte elegido. El eje horizontal es el orden del árbol, no un tiempo de seguimiento.
 
 ```{r}
 #| label: tamanos-ward
@@ -264,7 +264,7 @@ Los tonos claros muestran mayor similitud y los oscuros mayor diferencia. La dia
 
 ## 6. K-means y descripción de perfiles
 
-### 6.1. Ajuste y tamaños
+### Ajuste y tamaños
 
 Se usa la semilla 123 para reproducir la inicialización. Con `nstart = 25` se prueban 25 conjuntos iniciales de centros y se conserva la solución con menor WSS. `iter.max = 100` da margen para que el algoritmo converja.
 
@@ -284,11 +284,11 @@ kable(tabla_km, digits = 2,
       caption = "Tamaño y dispersión interna de los grupos de k-means")
 ```
 
-**Interpretación.** Los grupos contienen `r paste(km_res$size, collapse = ", ")` registros. La WSS total es `r numero(km_res$tot.withinss)` y la proporción de suma de cuadrados entre grupos respecto a la total es `r porcentaje(km_res$betweenss / km_res$totss)`. Esta proporción describe dispersión; no es una exactitud predictiva.
+Interpretación. Los grupos contienen `r paste(km_res$size, collapse = ", ")` registros. La WSS total es `r numero(km_res$tot.withinss)` y la proporción de suma de cuadrados entre grupos respecto a la total es `r porcentaje(km_res$betweenss / km_res$totss)`. Esta proporción describe dispersión; no es una exactitud predictiva.
 
 Hay `r sum(sil[, "sil_width"] < 0)` registros con silueta negativa. Su presencia indica que la separación no es perfecta y que existen asignaciones próximas a otros grupos.
 
-### 6.2. Centros estandarizados y medias originales
+### Centros estandarizados y medias originales
 
 ```{r}
 #| label: perfiles
@@ -302,11 +302,11 @@ kable(medias, digits = 2,
 
 En el primer cuadro, un centro positivo está por encima de la media general del análisis y uno negativo está por debajo. El segundo cuadro permite volver a los valores registrados. PAM significa presión arterial media.
 
-- **Grupo 1 (n = `r km_res$size[1]`):** edad media `r numero(medias$Edad[1])` y PAM media `r numero(medias$Presión_arterial_media[1])`. Destaca por mayor edad y una presión media más baja que los grupos 2, 3 y 5.
-- **Grupo 2 (n = `r km_res$size[2]`):** edad media `r numero(medias$Edad[2])`, saturación `r numero(medias$Saturación_O2[2])` y PAM `r numero(medias$Presión_arterial_media[2])`. Es el grupo más numeroso y tiene la mayor PAM media.
-- **Grupo 3 (n = `r km_res$size[3]`):** presenta la mayor temperatura media, `r numero(medias$Temperatura[3])`, con edad media `r numero(medias$Edad[3])`.
-- **Grupo 4 (n = `r km_res$size[4]`):** tiene la menor saturación media, `r numero(medias$Saturación_O2[4])`. Es un conjunto pequeño y sensible a mediciones extremas, que requiere especial cautela al interpretarlo.
-- **Grupo 5 (n = `r km_res$size[5]`):** presenta la menor edad media, `r numero(medias$Edad[5])`, con saturación media de `r numero(medias$Saturación_O2[5])`.
+- Grupo 1 (n = `r km_res$size[1]`): edad media `r numero(medias$Edad[1])` y PAM media `r numero(medias$Presión_arterial_media[1])`. Destaca por mayor edad y una presión media más baja que los grupos 2, 3 y 5.
+- Grupo 2 (n = `r km_res$size[2]`): edad media `r numero(medias$Edad[2])`, saturación `r numero(medias$Saturación_O2[2])` y PAM `r numero(medias$Presión_arterial_media[2])`. Es el grupo más numeroso y tiene la mayor PAM media.
+- Grupo 3 (n = `r km_res$size[3]`): presenta la mayor temperatura media, `r numero(medias$Temperatura[3])`, con edad media `r numero(medias$Edad[3])`.
+- Grupo 4 (n = `r km_res$size[4]`): tiene la menor saturación media, `r numero(medias$Saturación_O2[4])`. Es un conjunto pequeño y sensible a mediciones extremas, que requiere especial cautela al interpretarlo.
+- Grupo 5 (n = `r km_res$size[5]`): presenta la menor edad media, `r numero(medias$Edad[5])`, con saturación media de `r numero(medias$Saturación_O2[5])`.
 
 Son comparaciones internas de los registros incluidos. Las medias no describen exactamente a cada integrante ni permiten asignar tratamientos o pronósticos.
 
@@ -320,7 +320,7 @@ km_res
 
 </details>
 
-### 6.3. Comparación de métodos
+### Comparación de métodos
 
 ```{r}
 #| label: comparacion
@@ -346,7 +346,7 @@ tabla_pca <- data.frame(
 kable(tabla_pca, caption = "Variación representada en el plano de componentes")
 ```
 
-Las dos primeras componentes representan **`r porcentaje(sum(varianza_pca[1:2]))`** de la variación: CP1 explica `r porcentaje(varianza_pca[1])` y CP2 `r porcentaje(varianza_pca[2])`. Se conserva el escalamiento previo y no se transforma otra vez.
+Las dos primeras componentes representan `r porcentaje(sum(varianza_pca[1:2]))` de la variación: CP1 explica `r porcentaje(varianza_pca[1])` y CP2 `r porcentaje(varianza_pca[2])`. Se conserva el escalamiento previo y no se transforma otra vez.
 
 ```{r}
 #| label: grafico-pca
@@ -364,7 +364,7 @@ Cada punto representa un registro. El color y la forma muestran su grupo. Las zo
 
 ## 8. Conclusiones y límites
 
-Se aplicó la secuencia de agrupamiento de la clase a la base COVID del grupo 07. La revisión de indicadores de medición y valores permitió incluir 804 de los 855 registros. El escalamiento hizo comparables las cuatro variables seleccionadas.
+Se aplicaron métodos de agrupamiento a la base COVID del grupo 07. La revisión de indicadores de medición y valores permitió incluir 804 de los 855 registros. El escalamiento hizo comparables las cuatro variables seleccionadas.
 
 Se eligieron cinco grupos como solución exploratoria. Los perfiles se diferenciaron por edad, saturación, temperatura y presión arterial media, con un grupo pequeño de menor saturación media. La silueta media cercana a 0,23 muestra separación limitada y no permite interpretar los grupos como clases clínicas definitivas.
 
@@ -372,8 +372,8 @@ Ward.D2 y k-means generaron particiones distintas. El gráfico PCA resumió el `
 
 ## 9. Fuentes
 
-- Base **covid_19.csv**, asignada al grupo 07. Se conserva una copia original junto al documento; solo se transforma la copia de análisis.
-- [Clase del sábado 21 de noviembre de 2026](https://upsjb-edu-pe.zoom.us/rec/play/v-CoPzb0sSHrqdjueVFqVURF16IKbZqrJz1wDCmWld7MAs_u8XcJLW3jY8cf4bTRKWYwdcwQR_pt6dsu.DuseEQwIfETKoix2). Indicación sobre la base de cada grupo: aproximadamente 00:41:09.
+- Base covid_19.csv, asignada al grupo 07. Se conserva una copia original junto al documento; solo se transforma la copia de análisis.
+- [Clase del sábado 21 de noviembre de 2026](https://upsjb-edu-pe.zoom.us/rec/play/v-CoPzb0sSHrqdjueVFqVURF16IKbZqrJz1wDCmWld7MAs_u8XcJLW3jY8cf4bTRKWYwdcwQR_pt6dsu.DuseEQwIfETKoix2).
 - [Guía de la semana 13](https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/13_ml_pca_kmeans.qmd): secuencia de agrupamiento.
 - Documentación de R: [scale](https://stat.ethz.ch/R-manual/R-devel/library/base/html/scale.html), [hclust](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/hclust.html), [kmeans](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/kmeans.html), [silhouette](https://stat.ethz.ch/R-manual/R-devel/library/cluster/html/silhouette.html) y [prcomp](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prcomp.html).
 

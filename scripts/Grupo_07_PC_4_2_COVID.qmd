@@ -34,9 +34,9 @@ execute:
 
 ## 1. Objetivo y alcance
 
-Se documentan la aplicación de imputación múltiple con **MICE** y la exploración de los valores imputados en **covid_19.csv**, base asignada al grupo 07. Como aplicación posterior, se combinan modelos logísticos para estudiar asociaciones de edad y signos vitales con el fallecimiento registrado.
+Se aplica imputación múltiple con MICE a la base covid_19.csv del grupo 07 y se exploran los valores imputados. Después se combinan modelos logísticos para estudiar la asociación de edad y signos vitales con el fallecimiento registrado.
 
-El archivo no tiene celdas vacías codificadas como `NA`, pero contiene **banderas que indican si una medición se realizó** y valores numéricos no utilizables. Primero se identifican esas situaciones; solo en una copia de análisis se representan como `NA`. No se generan faltantes artificiales y el CSV original se conserva sin modificaciones.
+El archivo no tiene celdas vacías codificadas como `NA`, pero contiene banderas que indican si una medición se realizó y valores numéricos no utilizables. Primero se identifican esas situaciones; solo en una copia de análisis se representan como `NA`. No se generan faltantes artificiales y el CSV original se conserva sin modificaciones.
 
 La selección de variables busca una aplicación interpretable: edad, saturación de oxígeno, temperatura, presión arterial media y fallecimiento. La imputación estima valores posibles; no recupera con certeza las mediciones desconocidas. El análisis es exploratorio y no valida una herramienta clínica ni demuestra causalidad.
 
@@ -98,11 +98,11 @@ kable(data.frame(
   caption = "Dimensiones y valores faltantes tal como están codificados en el CSV")
 ```
 
-La base contiene **`r nrow(covid)` registros y `r ncol(covid)` columnas**. Un cero o un valor numérico almacenado no demuestra que exista una medición: se contrastan los signos vitales con sus indicadores de disponibilidad.
+La base contiene `r nrow(covid)` registros y `r ncol(covid)` columnas. Un cero o un valor numérico almacenado no demuestra que exista una medición: se contrastan los signos vitales con sus indicadores de disponibilidad.
 
-### 2.1. Reglas de revisión
+### Reglas de revisión
 
-Se considera disponible un signo vital únicamente si su bandera es **Sí** y el valor pasa las siguientes reglas: saturación mayor que cero y no superior a 100; temperatura y presión media mayores que cero y finitas. Los valores que no cumplen se tratan como no utilizables en la copia. Se mantienen los demás extremos; no se recortan ni se sustituyen por cifras supuestas.
+Se considera disponible un signo vital únicamente si su bandera es Sí y el valor pasa las siguientes reglas: saturación mayor que cero y no superior a 100; temperatura y presión media mayores que cero y finitas. Los valores que no cumplen se tratan como no utilizables en la copia. Se mantienen los demás extremos; no se recortan ni se sustituyen por cifras supuestas.
 
 ```{r}
 #| label: revisar-mediciones
@@ -130,9 +130,9 @@ kable(revision, row.names = FALSE,
       caption = "Motivos para tratar un valor como no disponible")
 ```
 
-Las dos primeras columnas de motivos no se solapan dentro de una misma variable. **Sí pueden coincidir varias ausencias en un mismo registro**, por lo que no se suman como si fueran personas distintas. Estas reglas no sustituyen una auditoría de la fuente clínica; se conservan los valores originales para permitir su revisión.
+Las dos primeras columnas de motivos no se solapan dentro de una misma variable. Sí pueden coincidir varias ausencias en un mismo registro, por lo que no se suman como si fueran personas distintas. Estas reglas no sustituyen una auditoría de la fuente clínica; se conservan los valores originales para permitir su revisión.
 
-### 2.2. Variables para la imputación
+### Variables para la imputación
 
 ```{r}
 #| label: datos-imputacion
@@ -160,13 +160,13 @@ kable(data.frame(
   col.names = c("Situación", "Registros"), caption = "Disponibilidad de información por registro")
 ```
 
-Se identifican **`r sum(is.na(datos))` celdas no disponibles en `r sum(!completos)` registros**. Un análisis de casos completos utilizaría `r sum(completos)` de `r nrow(datos)` registros. Hay `r sum(sin_signos)` registros sin ninguno de los tres signos vitales, aunque todos tienen edad y desenlace; su imputación depende especialmente de esa información y del modelo. Se revisa su influencia en la sección 7.
+Se identifican `r sum(is.na(datos))` celdas no disponibles en `r sum(!completos)` registros. Un análisis de casos completos utilizaría `r sum(completos)` de `r nrow(datos)` registros. Hay `r sum(sin_signos)` registros sin ninguno de los tres signos vitales, aunque todos tienen edad y desenlace; su imputación depende especialmente de esa información y del modelo. Se revisa su influencia en la sección 7.
 
-El fallecimiento está registrado en toda la base: **`r sum(datos$fallecido == "Sí")` Sí y `r sum(datos$fallecido == "No")` No**. El método para esa columna será vacío: **no se imputa el desenlace**. Los ceros de una medición no se convierten en desenlaces negativos.
+El fallecimiento está registrado en toda la base: `r sum(datos$fallecido == "Sí")` Sí y `r sum(datos$fallecido == "No")` No. El método para esa columna será vacío: no se imputa el desenlace. Los ceros de una medición no se convierten en desenlaces negativos.
 
 ## 3. Exploración antes de imputar
 
-### 3.1. Patrones de ausencia
+### Patrones de ausencia
 
 ```{r}
 #| label: mapa-faltantes
@@ -190,7 +190,7 @@ ggplot(mapa, aes(Variable, factor(Patron, levels = rev(seq_along(conteos))), fil
 
 El patrón completamente azul corresponde a los registros completos. Las columnas de edad y fallecimiento son azules en todos los patrones porque no necesitan imputación. El mapa distingue las ausencias simultáneas de las aisladas; por sí solo no identifica la causa de la falta de medición.
 
-### 3.2. Comparación de registros completos e incompletos
+### Comparación de registros completos e incompletos
 
 ```{r}
 #| label: comparar-disponibilidad
@@ -209,13 +209,13 @@ kable(data.frame(Variable = c(etiquetas[1:4], "Fallecimiento: Sí"),
 
 En los registros incompletos, el denominador cambia según la variable: cada resumen utiliza solamente sus mediciones disponibles. El fallecimiento figura en `r sum(datos$fallecido[completos] == "Sí")` de los `r sum(completos)` completos y en `r sum(datos$fallecido[!completos] == "Sí")` de los `r sum(!completos)` incompletos. No se interpreta esta comparación descriptiva como una prueba de MCAR o MAR.
 
-Se plantea la imputación bajo una hipótesis **MAR**, condicionada a las variables incluidas: después de considerar la información observada, la ausencia no dependería adicionalmente del valor desconocido. La decisión de medir puede relacionarse con gravedad, atención recibida u otras variables no incluidas. **MAR no puede verificarse con esta base**, y no se descarta ausencia informativa. Los resultados también dependen de cómo se trataron los valores no utilizables.
+Se plantea la imputación bajo una hipótesis MAR, condicionada a las variables incluidas: después de considerar la información observada, la ausencia no dependería adicionalmente del valor desconocido. La decisión de medir puede relacionarse con gravedad, atención recibida u otras variables no incluidas. MAR no puede verificarse con esta base, y no se descarta ausencia informativa. Los resultados también dependen de cómo se trataron los valores no utilizables.
 
 ## 4. Aplicación de imputación múltiple con MICE
 
-### 4.1. Métodos y escalas
+### Métodos y escalas
 
-Se usa **PMM** para los tres signos vitales: toma valores de donantes observados con predicciones cercanas. Edad y fallecimiento permanecen sin cambios, pero aportan información para imputar. Las banderas sirven para reconocer la disponibilidad; no se incorporan como sustitutos de los signos. [Documentación de PMM](https://amices.org/mice/reference/mice.impute.pmm.html).
+Se usa PMM para los tres signos vitales: toma valores de donantes observados con predicciones cercanas. Edad y fallecimiento permanecen sin cambios, pero aportan información para imputar. Las banderas sirven para reconocer la disponibilidad; no se incorporan como sustitutos de los signos. [Documentación de PMM](https://amices.org/mice/reference/mice.impute.pmm.html).
 
 ```{r}
 #| label: metodos
@@ -232,9 +232,9 @@ kable(data.frame(
 
 Dividir entre 10 o entre 5 cambia la unidad de interpretación, no la medición del registro. En la regresión, una unidad de edad representa diez años; una de saturación, cinco puntos porcentuales; una de presión media, diez unidades del archivo. La temperatura conserva su escala registrada.
 
-### 4.2. Ejecución y comprobaciones
+### Ejecución y comprobaciones
 
-Se emplean **20 imputaciones**, **20 iteraciones** y **semilla 3**, siguiendo la configuración de la guía de clase. Las imputaciones son versiones alternativas de los mismos registros, no pacientes adicionales. La matriz de predictores tiene la diagonal en cero para que una variable no se utilice como predictor de sí misma. [Documentación de MICE](https://amices.org/mice/reference/mice.html).
+Se emplean 20 imputaciones, 20 iteraciones y semilla 3, siguiendo la configuración de la guía de clase. Las imputaciones son versiones alternativas de los mismos registros, no pacientes adicionales. La matriz de predictores tiene la diagonal en cero para que una variable no se utilice como predictor de sí misma. [Documentación de MICE](https://amices.org/mice/reference/mice.html).
 
 ```{r}
 #| label: ejecutar-imputacion
@@ -259,11 +259,11 @@ kable(data.frame(
 if (n_eventos > 0) kable(imputados$loggedEvents)
 ```
 
-Se completaron las tres variables con mediciones faltantes y se conservaron los valores disponibles de todas las columnas. MICE registra **`r n_eventos` incidencias** en `loggedEvents`; ese control comprueba aspectos de la ejecución, pero no demuestra que las estimaciones individuales sean verdaderas ni que MAR se cumpla.
+Se completaron las tres variables con mediciones faltantes y se conservaron los valores disponibles de todas las columnas. MICE registra `r n_eventos` incidencias en `loggedEvents`; ese control comprueba aspectos de la ejecución, pero no demuestra que las estimaciones individuales sean verdaderas ni que MAR se cumpla.
 
 ## 5. Exploración de los datos imputados
 
-### 5.1. Evolución de las cadenas
+### Evolución de las cadenas
 
 ```{r}
 #| label: cadenas
@@ -291,7 +291,7 @@ ggplot(trazas, aes(Iteracion, Valor, group = Cadena, color = Cadena)) +
 
 Las líneas se entremezclan y oscilan en bandas comparables, sin una tendencia sostenida evidente durante toda la ejecución. Se espera variación porque la imputación incorpora incertidumbre. Esta inspección es visual, no una prueba formal de convergencia ni una comprobación del mecanismo de ausencia.
 
-### 5.2. Distribuciones observadas e imputadas
+### Distribuciones observadas e imputadas
 
 ```{r}
 #| label: cajas-imputaciones
@@ -319,7 +319,7 @@ ggplot(distribuciones, aes(factor(Imputacion), Valor, fill = Tipo)) +
   theme(legend.position = "bottom")
 ```
 
-La caja azul contiene las mediciones disponibles. Las cajas naranjas contienen **solamente los valores imputados en cada versión**, no todas las observaciones. Se observa variación entre imputaciones; las distribuciones no tienen que ser idénticas, porque los registros con información incompleta pueden diferir de los demás.
+La caja azul contiene las mediciones disponibles. Las cajas naranjas contienen solamente los valores imputados en cada versión, no todas las observaciones. Se observa variación entre imputaciones; las distribuciones no tienen que ser idénticas, porque los registros con información incompleta pueden diferir de los demás.
 
 ```{r}
 #| label: rangos
@@ -338,7 +338,7 @@ kable(tabla_rangos, row.names = FALSE, digits = 2,
 
 Las imputaciones permanecen dentro de los rangos de los donantes observados, como corresponde a PMM. Esto no significa que cada valor sea clínicamente correcto. Los extremos disponibles se mantienen, por lo que pueden influir tanto en la imputación como en la regresión.
 
-### 5.3. Conservación del desenlace
+### Conservación del desenlace
 
 ```{r}
 #| label: desenlace-conservado
@@ -356,9 +356,9 @@ El desenlace no tenía valores faltantes y por eso su distribución permanece ig
 
 ## 6. Aplicación posterior: regresión logística
 
-### 6.1. Ajuste y combinación
+### Ajuste y combinación
 
-Se analiza el fallecimiento registrado (**Sí**) mediante la misma fórmula en cada versión: edad, saturación, temperatura y presión media. La hipótesis nula de cada coeficiente equivale a OR = 1; el nivel de significación es 0,05. La interpretación es ajustada por los otros tres predictores, no por todos los posibles factores clínicos.
+Se analiza el fallecimiento registrado (Sí) mediante la misma fórmula en cada versión: edad, saturación, temperatura y presión media. La hipótesis nula de cada coeficiente equivale a OR = 1; el nivel de significación es 0,05. La interpretación es ajustada por los otros tres predictores, no por todos los posibles factores clínicos.
 
 ```{r}
 #| label: modelos
@@ -382,14 +382,14 @@ kable(tabla_modelo, row.names = FALSE,
 
 `with()` ajusta los modelos y `pool()` combina sus coeficientes e incertidumbre con las reglas de Rubin. La combinación se realiza en la escala logística y después se exponencia para obtener OR. No se promedian directamente las OR ni se apilan las veinte versiones como pacientes independientes. [Documentación de pool](https://amices.org/mice/reference/pool.html).
 
-### 6.2. Interpretación de las asociaciones
+### Interpretación de las asociaciones
 
-- **Edad:** por diez años adicionales, la OR ajustada es **`r tabla_modelo$OR[1]`**, con IC del 95 % **`r tabla_modelo$IC95[1]`** y p **`r tabla_modelo$Valor_p[1]`**. Se observa una asociación positiva con las odds de fallecimiento registrado.
-- **Saturación:** por cinco puntos porcentuales adicionales, la OR es **`r tabla_modelo$OR[2]`**, IC del 95 % **`r tabla_modelo$IC95[2]`**, p **`r tabla_modelo$Valor_p[2]`**. La asociación es inversa bajo este modelo.
-- **Temperatura:** por una unidad adicional en la escala del archivo, la OR es **`r tabla_modelo$OR[3]`**, IC del 95 % **`r tabla_modelo$IC95[3]`**, p = **`r tabla_modelo$Valor_p[3]`**. El intervalo incluye 1: no se encuentra evidencia suficiente de asociación al nivel 0,05, sin demostrar que la asociación sea exactamente nula.
-- **Presión arterial media:** por diez unidades adicionales, la OR es **`r tabla_modelo$OR[4]`**, IC del 95 % **`r tabla_modelo$IC95[4]`**, p **`r tabla_modelo$Valor_p[4]`**. Se observa una asociación inversa.
+- Edad: por diez años adicionales, la OR ajustada es `r tabla_modelo$OR[1]`, con IC del 95 % `r tabla_modelo$IC95[1]` y p `r tabla_modelo$Valor_p[1]`. Se observa una asociación positiva con las odds de fallecimiento registrado.
+- Saturación: por cinco puntos porcentuales adicionales, la OR es `r tabla_modelo$OR[2]`, IC del 95 % `r tabla_modelo$IC95[2]`, p `r tabla_modelo$Valor_p[2]`. La asociación es inversa bajo este modelo.
+- Temperatura: por una unidad adicional en la escala del archivo, la OR es `r tabla_modelo$OR[3]`, IC del 95 % `r tabla_modelo$IC95[3]`, p = `r tabla_modelo$Valor_p[3]`. El intervalo incluye 1: no se encuentra evidencia suficiente de asociación al nivel 0,05, sin demostrar que la asociación sea exactamente nula.
+- Presión arterial media: por diez unidades adicionales, la OR es `r tabla_modelo$OR[4]`, IC del 95 % `r tabla_modelo$IC95[4]`, p `r tabla_modelo$Valor_p[4]`. Se observa una asociación inversa.
 
-Las **odds** son la probabilidad del evento dividida entre la probabilidad de su ausencia. La OR no es un riesgo relativo y no significa que la probabilidad se multiplique por esa cifra. Una asociación inversa no prueba que aumentar una medición mediante una intervención reduzca la mortalidad. El archivo no permite establecer un plazo de riesgo ni validar predicciones en una muestra independiente.
+Las odds son la probabilidad del evento dividida entre la probabilidad de su ausencia. La OR no es un riesgo relativo y no significa que la probabilidad se multiplique por esa cifra. Una asociación inversa no prueba que aumentar una medición mediante una intervención reduzca la mortalidad. El archivo no permite establecer un plazo de riesgo ni validar predicciones en una muestra independiente.
 
 ```{r}
 #| label: fmi
@@ -402,7 +402,7 @@ La FMI cuantifica información perdida para la estimación de cada coeficiente p
 
 ## 7. Comparación con casos completos y revisión adicional
 
-### 7.1. Casos completos
+### Casos completos
 
 ```{r}
 #| label: casos-completos
@@ -426,9 +426,9 @@ kable(data.frame(
 
 Los resultados mantienen el mismo sentido y las mismas decisiones al nivel 0,05 en ambos análisis: edad, saturación y presión media muestran asociación; temperatura no alcanza ese criterio. Los intervalos de casos completos son de Wald y los de imputación consideran la incertidumbre entre versiones. Su parecido no demuestra ausencia de sesgo ni confirma MAR.
 
-### 7.2. Registros sin los tres signos vitales
+### Registros sin los tres signos vitales
 
-Hay **`r sum(sin_signos)` registros** sin ningún signo disponible; **`r sum(datos$fallecido[sin_signos] == "Sí")`** tienen fallecimiento Sí. Se repite la imputación excluyéndolos temporalmente de la copia, conservando la misma fórmula, métodos y configuración. El CSV permanece intacto.
+Hay `r sum(sin_signos)` registros sin ningún signo disponible; `r sum(datos$fallecido[sin_signos] == "Sí")` tienen fallecimiento Sí. Se repite la imputación excluyéndolos temporalmente de la copia, conservando la misma fórmula, métodos y configuración. El CSV permanece intacto.
 
 ```{r}
 #| label: sensibilidad
@@ -449,19 +449,19 @@ kable(data.frame(
   caption = "OR (IC 95 %) al excluir los registros sin los tres signos")
 ```
 
-La revisión utiliza **`r nrow(datos_sens)` registros** y registra `r eventos_sens` incidencias en MICE. Las conclusiones cualitativas se mantienen. Esta comparación examina la influencia de ese patrón concreto; no evalúa todos los mecanismos de ausencia posibles ni sustituye un análisis de sensibilidad a MNAR.
+La revisión utiliza `r nrow(datos_sens)` registros y registra `r eventos_sens` incidencias en MICE. Las conclusiones cualitativas se mantienen. Esta comparación examina la influencia de ese patrón concreto; no evalúa todos los mecanismos de ausencia posibles ni sustituye un análisis de sensibilidad a MNAR.
 
 ## 8. Conclusiones
 
-1. Aunque el CSV no contiene NA literales, la revisión de las banderas y de los valores identifica **`r sum(is.na(datos))` mediciones no disponibles en `r sum(!completos)` registros**. Se representaron como NA únicamente en la copia de trabajo.
-2. MICE generó **20 conjuntos de `r nrow(datos)` registros**, con PMM para saturación, temperatura y presión media. Edad y fallecimiento estaban completos y no se imputaron. Se conservaron los valores disponibles.
+1. Aunque el CSV no contiene NA literales, la revisión de las banderas y de los valores identifica `r sum(is.na(datos))` mediciones no disponibles en `r sum(!completos)` registros. Se representaron como NA únicamente en la copia de trabajo.
+2. MICE generó 20 conjuntos de `r nrow(datos)` registros, con PMM para saturación, temperatura y presión media. Edad y fallecimiento estaban completos y no se imputaron. Se conservaron los valores disponibles.
 3. Los patrones, las trazas y las distribuciones permiten explorar las imputaciones. Los valores completados están dentro de los rangos de donantes, pero esto no demuestra recuperación de las mediciones reales.
 4. La regresión combinada encontró asociaciones de mayor edad, menor saturación y menor presión media con mayores odds de fallecimiento registrado. Para temperatura no hubo evidencia suficiente al nivel 0,05. Las asociaciones no son causales ni tienen interpretación automática como riesgo a un plazo específico.
 5. Las comparaciones con casos completos y sin los `r sum(sin_signos)` registros carentes de signos mantuvieron las conclusiones principales. Persisten la incertidumbre sobre MAR, la calidad de mediciones extremas, la selección de variables y la forma lineal de sus asociaciones con el logit.
 
 ## 9. Fuentes
 
-- Base asignada al grupo 07: **covid_19.csv**, conservada sin modificaciones.
+- Base asignada al grupo 07: covid_19.csv, conservada sin modificaciones.
 - Guía de clase: [14_imput_mice.qmd](https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/14_imput_mice.qmd).
 - [MICE: métodos, argumentos y matriz de predictores](https://amices.org/mice/reference/mice.html).
 - [Predictive mean matching — PMM](https://amices.org/mice/reference/mice.impute.pmm.html).
