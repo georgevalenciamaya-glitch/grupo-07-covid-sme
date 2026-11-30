@@ -1,0 +1,218 @@
+---
+title: "Trabajo individual: edad y fallecimiento en COVID-19"
+author: "George Luigui Valencia Amaya"
+---
+
+**Curso:** Sistematización y métodos estadísticos  
+**Docente:** Dr. Castro López, Segundo Vicente  
+**Sección:** Sábado
+
+## 1. Pregunta y objetivo
+
+¿Cómo se distribuye la edad en la base de COVID-19 y qué diferencia existe entre la edad media de los registros con y sin fallecimiento?
+
+El objetivo es describir la edad, presentar la frecuencia del fallecimiento registrado y comparar las edades de ambos grupos. Se utiliza la base asignada en el curso. El análisis es secundario y observacional: se describen los datos disponibles sin intervenir sobre los pacientes.
+
+## 2. Importación y revisión de la base
+
+```{r}
+#| label: preparacion
+library(ggplot2)
+library(knitr)
+numero <- function(x, digitos = 2) {
+  formatC(x, format = "f", digits = digitos, decimal.mark = ",")
+}
+valor_p <- function(x) if (x < 0.001) "< 0,001" else numero(x, 3)
+theme_set(theme_minimal(base_size = 12))
+```
+
+```{r}
+#| label: importar-datos
+documento <- knitr::current_input(dir = TRUE)
+if (!length(documento) && interactive() &&
+    requireNamespace("rstudioapi", quietly = TRUE) &&
+    rstudioapi::isAvailable()) {
+  documento <- rstudioapi::getSourceEditorContext()$path
+}
+raices <- getwd()
+if (length(documento) == 1L && !is.na(documento) && nzchar(documento)) {
+  raices <- unique(c(dirname(documento), raices))
+}
+raices <- unique(c(raices, dirname(raices), dirname(dirname(raices))))
+carpetas <- unique(c(raices, file.path(raices, "datos"),
+                    file.path(raices, "data_para_estudiantes")))
+rutas <- file.path(carpetas, "covid_19.csv")
+disponibles <- rutas[file.exists(rutas)]
+if (!length(disponibles)) stop("No se encontró covid_19.csv en la carpeta datos del proyecto.")
+base <- read.csv(disponibles[1], fileEncoding = "UTF-8",
+                 na.strings = c("", "NA"), check.names = FALSE)
+stopifnot(all(c("Edad", "desenla_fallecido") %in% names(base)))
+stopifnot(is.numeric(base$Edad))
+stopifnot(all(na.omit(base$desenla_fallecido) %in% c("No", "Sí")))
+edad_valida <- !is.na(base$Edad) & is.finite(base$Edad) & base$Edad > 0
+desenlace_valido <- !is.na(base$desenla_fallecido)
+incluidos <- edad_valida & desenlace_valido
+datos <- data.frame(
+  edad = base$Edad[incluidos],
+  fallecido = factor(base$desenla_fallecido[incluidos], levels = c("No", "Sí"))
+)
+stopifnot(nlevels(droplevels(datos$fallecido)) == 2L)
+kable(data.frame(
+  Situacion = c("Registros originales", "Variables originales",
+               "Registros sin edad utilizable", "Registros sin desenlace",
+               "Registros incluidos"),
+  Cantidad = c(nrow(base), ncol(base), sum(!edad_valida),
+              sum(!desenlace_valido), nrow(datos))),
+  col.names = c("Revisión", "Cantidad"),
+  caption = "Cuadro 1. Revisión de la base y selección de registros")
+```
+
+La base contiene `r nrow(base)` registros y `r ncol(base)` variables. Se analizan `r nrow(datos)` registros con edad utilizable y desenlace conocido. Se emplea la columna `Edad`, expresada en años; la columna `edad` de la base original contiene categorías y no se usa como edad numérica.
+
+En las dos variables elegidas no hay datos faltantes en esta base. Por ello no se necesita imputación para este análisis. Esta revisión no implica que todas las demás variables estén completas. Se conserva el archivo original y la selección se realiza en una copia de trabajo.
+
+## 3. Variables y procedimiento
+
+La edad es una variable cuantitativa y el fallecimiento registrado es una variable categórica de dos niveles, No y Sí. La categoría No identifica la ausencia de fallecimiento en el registro; no permite conocer el estado del paciente fuera del período documentado en la base.
+
+Primero se calculan frecuencias, porcentajes y medidas descriptivas. Después se compara la edad entre ambos grupos con gráficos y una prueba t de Welch. Esta prueba permite comparar dos medias sin imponer igualdad de varianzas. Se utiliza un nivel de significación de 0,05.
+
+El análisis considera cada fila como un registro independiente. No se dispone en este archivo de una comprobación externa de duplicados, del diseño muestral ni de un período uniforme de seguimiento; estas limitaciones se consideran al interpretar los resultados.
+
+## 4. Frecuencia del fallecimiento registrado
+
+```{r}
+#| label: frecuencia-desenlace
+frecuencias <- as.data.frame(table(datos$fallecido))
+names(frecuencias) <- c("Fallecimiento", "Registros")
+frecuencias$Porcentaje <- 100 * frecuencias$Registros / nrow(datos)
+kable(frecuencias, digits = 2,
+      caption = "Cuadro 2. Distribución del fallecimiento registrado")
+n_si <- sum(datos$fallecido == "Sí")
+n_no <- sum(datos$fallecido == "No")
+```
+
+Se registraron `r n_si` fallecimientos, equivalentes al `r numero(100 * n_si / nrow(datos))` % de los registros incluidos. Los otros `r n_no` registros, el `r numero(100 * n_no / nrow(datos))` %, tienen desenlace No. El denominador es la base analizada; estos porcentajes no estiman la mortalidad de toda la población con COVID-19.
+
+## 5. Descripción de la edad
+
+```{r}
+#| label: resumen-edad
+resumen_edad <- function(x) {
+  data.frame(N = length(x), Media = mean(x), DE = sd(x),
+             Mediana = median(x), Q1 = unname(quantile(x, 0.25)),
+             Q3 = unname(quantile(x, 0.75)),
+             Minimo = min(x), Maximo = max(x))
+}
+edades_no <- datos$edad[datos$fallecido == "No"]
+edades_si <- datos$edad[datos$fallecido == "Sí"]
+tabla_edad <- rbind(
+  cbind(Grupo = "Total", resumen_edad(datos$edad)),
+  cbind(Grupo = "No", resumen_edad(edades_no)),
+  cbind(Grupo = "Sí", resumen_edad(edades_si))
+)
+kable(tabla_edad, digits = 2, row.names = FALSE,
+      caption = "Cuadro 3. Edad en años según el fallecimiento registrado")
+```
+
+La media de edad es `r numero(mean(edades_si))` años en los registros con fallecimiento y `r numero(mean(edades_no))` años en los registros sin fallecimiento. La diferencia observada es `r numero(mean(edades_si) - mean(edades_no))` años. Las medianas son `r numero(median(edades_si), 0)` y `r numero(median(edades_no), 0)` años, respectivamente.
+
+La desviación estándar (DE) describe cuánto varían las edades alrededor de la media. Q1 y Q3 delimitan el 50 % central de las edades. Se muestran media y mediana para describir la distribución desde dos medidas diferentes.
+
+```{r}
+#| label: histograma-edad
+#| fig-cap: "Figura 1. Distribución de la edad en los registros incluidos."
+ggplot(datos, aes(x = edad)) +
+  geom_histogram(binwidth = 10, boundary = 0,
+                 fill = "#246D9A", color = "white") +
+  labs(x = "Edad (años)", y = "Número de registros")
+```
+
+Cada barra agrupa un intervalo de diez años. Su altura representa el número de registros en ese intervalo. El histograma permite observar la distribución global, mientras que el gráfico siguiente separa los desenlaces.
+
+```{r}
+#| label: cajas-edad
+#| fig-cap: "Figura 2. Distribución de la edad según el fallecimiento registrado."
+ggplot(datos, aes(x = fallecido, y = edad, fill = fallecido)) +
+  geom_boxplot(width = 0.55, outlier.alpha = 0.45) +
+  scale_fill_manual(values = c("No" = "#246D9A", "Sí" = "#B96019")) +
+  labs(x = "Fallecimiento registrado", y = "Edad (años)") +
+  theme(legend.position = "none")
+```
+
+La línea central de cada caja representa la mediana y la caja contiene el 50 % central de las edades. Los puntos alejados de los bigotes señalan observaciones extremas según la regla del gráfico; no se eliminan por ese motivo. La caja del grupo Sí se ubica en edades mayores, aunque existe solapamiento entre ambos grupos.
+
+## 6. Fallecimiento por grupos de edad
+
+```{r}
+#| label: grupos-edad
+datos$grupo_edad <- cut(datos$edad, breaks = c(-Inf, 60, 70, 80, Inf),
+                        labels = c("Hasta 60", "Más de 60 a 70",
+                                   "Más de 70 a 80", "Más de 80"),
+                        right = TRUE)
+conteos <- table(datos$grupo_edad, datos$fallecido)
+por_edad <- data.frame(
+  Grupo_edad = rownames(conteos), No = as.integer(conteos[, "No"]),
+  Si = as.integer(conteos[, "Sí"]), Total = as.integer(rowSums(conteos)))
+por_edad$Porcentaje_Si <- 100 * por_edad$Si / por_edad$Total
+kable(por_edad, digits = 2, row.names = FALSE,
+      col.names = c("Edad (años)", "No", "Sí", "Total", "% Sí dentro del grupo"),
+      caption = "Cuadro 4. Fallecimiento registrado por grupo de edad")
+```
+
+Los intervalos no se superponen. Por ejemplo, una edad de 70 años se incluye en Más de 60 a 70. Cada porcentaje se calcula dividiendo los registros con desenlace Sí entre el total de su propio grupo de edad.
+
+```{r}
+#| label: barras-por-edad
+#| fig-cap: "Figura 3. Porcentaje de fallecimiento registrado dentro de cada grupo de edad."
+por_edad$Grupo_edad <- factor(por_edad$Grupo_edad,
+                             levels = levels(datos$grupo_edad))
+ggplot(por_edad, aes(x = Grupo_edad, y = Porcentaje_Si)) +
+  geom_col(fill = "#246D9A", width = 0.65) +
+  geom_text(aes(label = paste0(numero(Porcentaje_Si, 1), " %")),
+            vjust = -0.45, size = 4) +
+  scale_y_continuous(limits = c(0, 100)) +
+  labs(x = "Grupo de edad (años)", y = "Fallecimiento registrado (%)")
+```
+
+En la base, el porcentaje pasa de `r numero(por_edad$Porcentaje_Si[1])` % en Hasta 60 a `r numero(por_edad$Porcentaje_Si[4])` % en Más de 80. Es una comparación descriptiva sin ajuste por enfermedades previas, severidad u otras características.
+
+## 7. Comparación de medias: prueba t de Welch
+
+La hipótesis nula plantea que la edad media es igual en los grupos con y sin fallecimiento. La hipótesis alternativa plantea que las medias son diferentes. La prueba es bilateral.
+
+Se compara Sí menos No. Se rechaza la hipótesis nula si el valor p es menor que 0,05. Los grupos son numerosos; la prueba se apoya en la aproximación para la distribución de las medias. Su uso no demuestra que las edades individuales tengan una distribución normal ni corrige posibles problemas de selección o dependencia entre registros.
+
+```{r}
+#| label: prueba-welch
+welch <- t.test(edades_si, edades_no, alternative = "two.sided",
+                var.equal = FALSE, conf.level = 0.95)
+diferencia <- mean(edades_si) - mean(edades_no)
+kable(data.frame(
+  Comparacion = "Edad media: Sí menos No",
+  Diferencia = diferencia,
+  IC95_inferior = welch$conf.int[1], IC95_superior = welch$conf.int[2],
+  t = unname(welch$statistic), gl = unname(welch$parameter),
+  Valor_p = valor_p(welch$p.value)),
+  digits = 3, row.names = FALSE,
+  col.names = c("Comparación", "Diferencia (años)", "IC 95 % inferior",
+                "IC 95 % superior", "t", "gl", "Valor p"),
+  caption = "Cuadro 5. Comparación de edad mediante t de Welch")
+```
+
+La diferencia estimada es `r numero(diferencia)` años, con un intervalo de confianza del 95 % de `r numero(welch$conf.int[1])` a `r numero(welch$conf.int[2])` años. El valor p es `r valor_p(welch$p.value)`. Con el criterio de 0,05, se rechaza la hipótesis de igualdad de medias.
+
+Los registros con fallecimiento presentan una edad media mayor. El resultado expresa una asociación sin ajuste dentro de esta base; no demuestra que la edad sea la causa del desenlace. El alcance poblacional del intervalo y de la prueba depende de supuestos de muestreo e independencia que no se pueden verificar por completo con el archivo proporcionado.
+
+## 8. Conclusiones
+
+1. Se analizaron `r nrow(datos)` registros con edad y desenlace disponibles. No fue necesario imputar estas dos variables.
+2. El fallecimiento figura en `r n_si` registros, el `r numero(100 * n_si / nrow(datos))` % del total analizado.
+3. La edad media fue mayor en el grupo con fallecimiento: `r numero(mean(edades_si))` frente a `r numero(mean(edades_no))` años. La diferencia fue de `r numero(diferencia)` años y la prueba de Welch obtuvo p `r valor_p(welch$p.value)`.
+4. Las tablas y los gráficos muestran una relación descriptiva entre mayor edad y mayor proporción de fallecimiento registrado. La selección de los registros, el seguimiento y otros factores clínicos impiden convertir estos resultados en una conclusión causal o generalizarlos directamente a toda la población.
+
+## 9. Fuentes
+
+- Base `covid_19.csv`, proporcionada en el curso de Sistematización y métodos estadísticos.
+- Guía del curso sobre estadística descriptiva y prueba t para comparación de medias.
+- Documentación de R: función `stats::t.test` (ayuda disponible con `?t.test`).
