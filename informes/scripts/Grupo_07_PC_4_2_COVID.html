@@ -2263,8 +2263,8 @@ vertical-align: -.125em;
 <strong>Docente:</strong> Dr. Castro López, Segundo Vicente</p>
 <section id="objetivo-y-alcance" class="level2">
 <h2 class="anchored" data-anchor-id="objetivo-y-alcance">1. Objetivo y alcance</h2>
-<p>Se documentan la aplicación de imputación múltiple con <strong>MICE</strong> y la exploración de los valores imputados en <strong>covid_19.csv</strong>, base asignada al grupo 07. Como aplicación posterior, se combinan modelos logísticos para estudiar asociaciones de edad y signos vitales con el fallecimiento registrado.</p>
-<p>El archivo no tiene celdas vacías codificadas como <code>NA</code>, pero contiene <strong>banderas que indican si una medición se realizó</strong> y valores numéricos no utilizables. Primero se identifican esas situaciones; solo en una copia de análisis se representan como <code>NA</code>. No se generan faltantes artificiales y el CSV original se conserva sin modificaciones.</p>
+<p>Se aplica imputación múltiple con MICE a la base covid_19.csv del grupo 07 y se exploran los valores imputados. Después se combinan modelos logísticos para estudiar la asociación de edad y signos vitales con el fallecimiento registrado.</p>
+<p>El archivo no tiene celdas vacías codificadas como <code>NA</code>, pero contiene banderas que indican si una medición se realizó y valores numéricos no utilizables. Primero se identifican esas situaciones; solo en una copia de análisis se representan como <code>NA</code>. No se generan faltantes artificiales y el CSV original se conserva sin modificaciones.</p>
 <p>La selección de variables busca una aplicación interpretable: edad, saturación de oxígeno, temperatura, presión arterial media y fallecimiento. La imputación estima valores posibles; no recupera con certeza las mediciones desconocidas. El análisis es exploratorio y no valida una herramienta clínica ni demuestra causalidad.</p>
 </section>
 <section id="importación-y-reconocimiento-de-mediciones-faltantes" class="level2">
@@ -2369,10 +2369,10 @@ Attaching package: &#39;mice&#39;</code></pre>
 </table>
 </div>
 </div>
-<p>La base contiene <strong>855 registros y 85 columnas</strong>. Un cero o un valor numérico almacenado no demuestra que exista una medición: se contrastan los signos vitales con sus indicadores de disponibilidad.</p>
+<p>La base contiene 855 registros y 85 columnas. Un cero o un valor numérico almacenado no demuestra que exista una medición: se contrastan los signos vitales con sus indicadores de disponibilidad.</p>
 <section id="reglas-de-revisión" class="level3">
-<h3 class="anchored" data-anchor-id="reglas-de-revisión">2.1. Reglas de revisión</h3>
-<p>Se considera disponible un signo vital únicamente si su bandera es <strong>Sí</strong> y el valor pasa las siguientes reglas: saturación mayor que cero y no superior a 100; temperatura y presión media mayores que cero y finitas. Los valores que no cumplen se tratan como no utilizables en la copia. Se mantienen los demás extremos; no se recortan ni se sustituyen por cifras supuestas.</p>
+<h3 class="anchored" data-anchor-id="reglas-de-revisión">Reglas de revisión</h3>
+<p>Se considera disponible un signo vital únicamente si su bandera es Sí y el valor pasa las siguientes reglas: saturación mayor que cero y no superior a 100; temperatura y presión media mayores que cero y finitas. Los valores que no cumplen se tratan como no utilizables en la copia. Se mantienen los demás extremos; no se recortan ni se sustituyen por cifras supuestas.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2439,10 +2439,10 @@ Attaching package: &#39;mice&#39;</code></pre>
 </table>
 </div>
 </div>
-<p>Las dos primeras columnas de motivos no se solapan dentro de una misma variable. <strong>Sí pueden coincidir varias ausencias en un mismo registro</strong>, por lo que no se suman como si fueran personas distintas. Estas reglas no sustituyen una auditoría de la fuente clínica; se conservan los valores originales para permitir su revisión.</p>
+<p>Las dos primeras columnas de motivos no se solapan dentro de una misma variable. Sí pueden coincidir varias ausencias en un mismo registro, por lo que no se suman como si fueran personas distintas. Estas reglas no sustituyen una auditoría de la fuente clínica; se conservan los valores originales para permitir su revisión.</p>
 </section>
 <section id="variables-para-la-imputación" class="level3">
-<h3 class="anchored" data-anchor-id="variables-para-la-imputación">2.2. Variables para la imputación</h3>
+<h3 class="anchored" data-anchor-id="variables-para-la-imputación">Variables para la imputación</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2547,14 +2547,14 @@ Attaching package: &#39;mice&#39;</code></pre>
 </table>
 </div>
 </div>
-<p>Se identifican <strong>114 celdas no disponibles en 51 registros</strong>. Un análisis de casos completos utilizaría 804 de 855 registros. Hay 25 registros sin ninguno de los tres signos vitales, aunque todos tienen edad y desenlace; su imputación depende especialmente de esa información y del modelo. Se revisa su influencia en la sección 7.</p>
-<p>El fallecimiento está registrado en toda la base: <strong>208 Sí y 647 No</strong>. El método para esa columna será vacío: <strong>no se imputa el desenlace</strong>. Los ceros de una medición no se convierten en desenlaces negativos.</p>
+<p>Se identifican 114 celdas no disponibles en 51 registros. Un análisis de casos completos utilizaría 804 de 855 registros. Hay 25 registros sin ninguno de los tres signos vitales, aunque todos tienen edad y desenlace; su imputación depende especialmente de esa información y del modelo. Se revisa su influencia en la sección 7.</p>
+<p>El fallecimiento está registrado en toda la base: 208 Sí y 647 No. El método para esa columna será vacío: no se imputa el desenlace. Los ceros de una medición no se convierten en desenlaces negativos.</p>
 </section>
 </section>
 <section id="exploración-antes-de-imputar" class="level2">
 <h2 class="anchored" data-anchor-id="exploración-antes-de-imputar">3. Exploración antes de imputar</h2>
 <section id="patrones-de-ausencia" class="level3">
-<h3 class="anchored" data-anchor-id="patrones-de-ausencia">3.1. Patrones de ausencia</h3>
+<h3 class="anchored" data-anchor-id="patrones-de-ausencia">Patrones de ausencia</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2586,7 +2586,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <p>El patrón completamente azul corresponde a los registros completos. Las columnas de edad y fallecimiento son azules en todos los patrones porque no necesitan imputación. El mapa distingue las ausencias simultáneas de las aisladas; por sí solo no identifica la causa de la falta de medición.</p>
 </section>
 <section id="comparación-de-registros-completos-e-incompletos" class="level3">
-<h3 class="anchored" data-anchor-id="comparación-de-registros-completos-e-incompletos">3.2. Comparación de registros completos e incompletos</h3>
+<h3 class="anchored" data-anchor-id="comparación-de-registros-completos-e-incompletos">Comparación de registros completos e incompletos</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2643,14 +2643,14 @@ Attaching package: &#39;mice&#39;</code></pre>
 </div>
 </div>
 <p>En los registros incompletos, el denominador cambia según la variable: cada resumen utiliza solamente sus mediciones disponibles. El fallecimiento figura en 199 de los 804 completos y en 9 de los 51 incompletos. No se interpreta esta comparación descriptiva como una prueba de MCAR o MAR.</p>
-<p>Se plantea la imputación bajo una hipótesis <strong>MAR</strong>, condicionada a las variables incluidas: después de considerar la información observada, la ausencia no dependería adicionalmente del valor desconocido. La decisión de medir puede relacionarse con gravedad, atención recibida u otras variables no incluidas. <strong>MAR no puede verificarse con esta base</strong>, y no se descarta ausencia informativa. Los resultados también dependen de cómo se trataron los valores no utilizables.</p>
+<p>Se plantea la imputación bajo una hipótesis MAR, condicionada a las variables incluidas: después de considerar la información observada, la ausencia no dependería adicionalmente del valor desconocido. La decisión de medir puede relacionarse con gravedad, atención recibida u otras variables no incluidas. MAR no puede verificarse con esta base, y no se descarta ausencia informativa. Los resultados también dependen de cómo se trataron los valores no utilizables.</p>
 </section>
 </section>
 <section id="aplicación-de-imputación-múltiple-con-mice" class="level2">
 <h2 class="anchored" data-anchor-id="aplicación-de-imputación-múltiple-con-mice">4. Aplicación de imputación múltiple con MICE</h2>
 <section id="métodos-y-escalas" class="level3">
-<h3 class="anchored" data-anchor-id="métodos-y-escalas">4.1. Métodos y escalas</h3>
-<p>Se usa <strong>PMM</strong> para los tres signos vitales: toma valores de donantes observados con predicciones cercanas. Edad y fallecimiento permanecen sin cambios, pero aportan información para imputar. Las banderas sirven para reconocer la disponibilidad; no se incorporan como sustitutos de los signos. <a href="https://amices.org/mice/reference/mice.impute.pmm.html">Documentación de PMM</a>.</p>
+<h3 class="anchored" data-anchor-id="métodos-y-escalas">Métodos y escalas</h3>
+<p>Se usa PMM para los tres signos vitales: toma valores de donantes observados con predicciones cercanas. Edad y fallecimiento permanecen sin cambios, pero aportan información para imputar. Las banderas sirven para reconocer la disponibilidad; no se incorporan como sustitutos de los signos. <a href="https://amices.org/mice/reference/mice.impute.pmm.html">Documentación de PMM</a>.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2707,8 +2707,8 @@ Attaching package: &#39;mice&#39;</code></pre>
 <p>Dividir entre 10 o entre 5 cambia la unidad de interpretación, no la medición del registro. En la regresión, una unidad de edad representa diez años; una de saturación, cinco puntos porcentuales; una de presión media, diez unidades del archivo. La temperatura conserva su escala registrada.</p>
 </section>
 <section id="ejecución-y-comprobaciones" class="level3">
-<h3 class="anchored" data-anchor-id="ejecución-y-comprobaciones">4.2. Ejecución y comprobaciones</h3>
-<p>Se emplean <strong>20 imputaciones</strong>, <strong>20 iteraciones</strong> y <strong>semilla 3</strong>, siguiendo la configuración de la guía de clase. Las imputaciones son versiones alternativas de los mismos registros, no pacientes adicionales. La matriz de predictores tiene la diagonal en cero para que una variable no se utilice como predictor de sí misma. <a href="https://amices.org/mice/reference/mice.html">Documentación de MICE</a>.</p>
+<h3 class="anchored" data-anchor-id="ejecución-y-comprobaciones">Ejecución y comprobaciones</h3>
+<p>Se emplean 20 imputaciones, 20 iteraciones y semilla 3, siguiendo la configuración de la guía de clase. Las imputaciones son versiones alternativas de los mismos registros, no pacientes adicionales. La matriz de predictores tiene la diagonal en cero para que una variable no se utilice como predictor de sí misma. <a href="https://amices.org/mice/reference/mice.html">Documentación de MICE</a>.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2769,13 +2769,13 @@ Attaching package: &#39;mice&#39;</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (n_eventos <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="fu">kable</span>(imputados<span class="sc">$</span>loggedEvents)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Se completaron las tres variables con mediciones faltantes y se conservaron los valores disponibles de todas las columnas. MICE registra <strong>0 incidencias</strong> en <code>loggedEvents</code>; ese control comprueba aspectos de la ejecución, pero no demuestra que las estimaciones individuales sean verdaderas ni que MAR se cumpla.</p>
+<p>Se completaron las tres variables con mediciones faltantes y se conservaron los valores disponibles de todas las columnas. MICE registra 0 incidencias en <code>loggedEvents</code>; ese control comprueba aspectos de la ejecución, pero no demuestra que las estimaciones individuales sean verdaderas ni que MAR se cumpla.</p>
 </section>
 </section>
 <section id="exploración-de-los-datos-imputados" class="level2">
 <h2 class="anchored" data-anchor-id="exploración-de-los-datos-imputados">5. Exploración de los datos imputados</h2>
 <section id="evolución-de-las-cadenas" class="level3">
-<h3 class="anchored" data-anchor-id="evolución-de-las-cadenas">5.1. Evolución de las cadenas</h3>
+<h3 class="anchored" data-anchor-id="evolución-de-las-cadenas">Evolución de las cadenas</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2810,7 +2810,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <p>Las líneas se entremezclan y oscilan en bandas comparables, sin una tendencia sostenida evidente durante toda la ejecución. Se espera variación porque la imputación incorpora incertidumbre. Esta inspección es visual, no una prueba formal de convergencia ni una comprobación del mecanismo de ausencia.</p>
 </section>
 <section id="distribuciones-observadas-e-imputadas" class="level3">
-<h3 class="anchored" data-anchor-id="distribuciones-observadas-e-imputadas">5.2. Distribuciones observadas e imputadas</h3>
+<h3 class="anchored" data-anchor-id="distribuciones-observadas-e-imputadas">Distribuciones observadas e imputadas</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2844,7 +2844,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 </div>
 </div>
 </div>
-<p>La caja azul contiene las mediciones disponibles. Las cajas naranjas contienen <strong>solamente los valores imputados en cada versión</strong>, no todas las observaciones. Se observa variación entre imputaciones; las distribuciones no tienen que ser idénticas, porque los registros con información incompleta pueden diferir de los demás.</p>
+<p>La caja azul contiene las mediciones disponibles. Las cajas naranjas contienen solamente los valores imputados en cada versión, no todas las observaciones. Se observa variación entre imputaciones; las distribuciones no tienen que ser idénticas, porque los registros con información incompleta pueden diferir de los demás.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2908,7 +2908,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <p>Las imputaciones permanecen dentro de los rangos de los donantes observados, como corresponde a PMM. Esto no significa que cada valor sea clínicamente correcto. Los extremos disponibles se mantienen, por lo que pueden influir tanto en la imputación como en la regresión.</p>
 </section>
 <section id="conservación-del-desenlace" class="level3">
-<h3 class="anchored" data-anchor-id="conservación-del-desenlace">5.3. Conservación del desenlace</h3>
+<h3 class="anchored" data-anchor-id="conservación-del-desenlace">Conservación del desenlace</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2955,8 +2955,8 @@ Attaching package: &#39;mice&#39;</code></pre>
 <section id="aplicación-posterior-regresión-logística" class="level2">
 <h2 class="anchored" data-anchor-id="aplicación-posterior-regresión-logística">6. Aplicación posterior: regresión logística</h2>
 <section id="ajuste-y-combinación" class="level3">
-<h3 class="anchored" data-anchor-id="ajuste-y-combinación">6.1. Ajuste y combinación</h3>
-<p>Se analiza el fallecimiento registrado (<strong>Sí</strong>) mediante la misma fórmula en cada versión: edad, saturación, temperatura y presión media. La hipótesis nula de cada coeficiente equivale a OR = 1; el nivel de significación es 0,05. La interpretación es ajustada por los otros tres predictores, no por todos los posibles factores clínicos.</p>
+<h3 class="anchored" data-anchor-id="ajuste-y-combinación">Ajuste y combinación</h3>
+<p>Se analiza el fallecimiento registrado (Sí) mediante la misma fórmula en cada versión: edad, saturación, temperatura y presión media. La hipótesis nula de cada coeficiente equivale a OR = 1; el nivel de significación es 0,05. La interpretación es ajustada por los otros tres predictores, no por todos los posibles factores clínicos.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -3026,14 +3026,14 @@ Attaching package: &#39;mice&#39;</code></pre>
 <p><code>with()</code> ajusta los modelos y <code>pool()</code> combina sus coeficientes e incertidumbre con las reglas de Rubin. La combinación se realiza en la escala logística y después se exponencia para obtener OR. No se promedian directamente las OR ni se apilan las veinte versiones como pacientes independientes. <a href="https://amices.org/mice/reference/pool.html">Documentación de pool</a>.</p>
 </section>
 <section id="interpretación-de-las-asociaciones" class="level3">
-<h3 class="anchored" data-anchor-id="interpretación-de-las-asociaciones">6.2. Interpretación de las asociaciones</h3>
+<h3 class="anchored" data-anchor-id="interpretación-de-las-asociaciones">Interpretación de las asociaciones</h3>
 <ul>
-<li><strong>Edad:</strong> por diez años adicionales, la OR ajustada es <strong>1,69</strong>, con IC del 95 % <strong>1,48–1,93</strong> y p <strong>&lt;0,001</strong>. Se observa una asociación positiva con las odds de fallecimiento registrado.</li>
-<li><strong>Saturación:</strong> por cinco puntos porcentuales adicionales, la OR es <strong>0,80</strong>, IC del 95 % <strong>0,71–0,90</strong>, p <strong>&lt;0,001</strong>. La asociación es inversa bajo este modelo.</li>
-<li><strong>Temperatura:</strong> por una unidad adicional en la escala del archivo, la OR es <strong>1,16</strong>, IC del 95 % <strong>0,96–1,40</strong>, p = <strong>0,132</strong>. El intervalo incluye 1: no se encuentra evidencia suficiente de asociación al nivel 0,05, sin demostrar que la asociación sea exactamente nula.</li>
-<li><strong>Presión arterial media:</strong> por diez unidades adicionales, la OR es <strong>0,64</strong>, IC del 95 % <strong>0,56–0,72</strong>, p <strong>&lt;0,001</strong>. Se observa una asociación inversa.</li>
+<li>Edad: por diez años adicionales, la OR ajustada es 1,69, con IC del 95 % 1,48–1,93 y p &lt;0,001. Se observa una asociación positiva con las odds de fallecimiento registrado.</li>
+<li>Saturación: por cinco puntos porcentuales adicionales, la OR es 0,80, IC del 95 % 0,71–0,90, p &lt;0,001. La asociación es inversa bajo este modelo.</li>
+<li>Temperatura: por una unidad adicional en la escala del archivo, la OR es 1,16, IC del 95 % 0,96–1,40, p = 0,132. El intervalo incluye 1: no se encuentra evidencia suficiente de asociación al nivel 0,05, sin demostrar que la asociación sea exactamente nula.</li>
+<li>Presión arterial media: por diez unidades adicionales, la OR es 0,64, IC del 95 % 0,56–0,72, p &lt;0,001. Se observa una asociación inversa.</li>
 </ul>
-<p>Las <strong>odds</strong> son la probabilidad del evento dividida entre la probabilidad de su ausencia. La OR no es un riesgo relativo y no significa que la probabilidad se multiplique por esa cifra. Una asociación inversa no prueba que aumentar una medición mediante una intervención reduzca la mortalidad. El archivo no permite establecer un plazo de riesgo ni validar predicciones en una muestra independiente.</p>
+<p>Las odds son la probabilidad del evento dividida entre la probabilidad de su ausencia. La OR no es un riesgo relativo y no significa que la probabilidad se multiplique por esa cifra. Una asociación inversa no prueba que aumentar una medición mediante una intervención reduzca la mortalidad. El archivo no permite establecer un plazo de riesgo ni validar predicciones en una muestra independiente.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -3077,7 +3077,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <section id="comparación-con-casos-completos-y-revisión-adicional" class="level2">
 <h2 class="anchored" data-anchor-id="comparación-con-casos-completos-y-revisión-adicional">7. Comparación con casos completos y revisión adicional</h2>
 <section id="casos-completos" class="level3">
-<h3 class="anchored" data-anchor-id="casos-completos">7.1. Casos completos</h3>
+<h3 class="anchored" data-anchor-id="casos-completos">Casos completos</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -3141,8 +3141,8 @@ Attaching package: &#39;mice&#39;</code></pre>
 <p>Los resultados mantienen el mismo sentido y las mismas decisiones al nivel 0,05 en ambos análisis: edad, saturación y presión media muestran asociación; temperatura no alcanza ese criterio. Los intervalos de casos completos son de Wald y los de imputación consideran la incertidumbre entre versiones. Su parecido no demuestra ausencia de sesgo ni confirma MAR.</p>
 </section>
 <section id="registros-sin-los-tres-signos-vitales" class="level3">
-<h3 class="anchored" data-anchor-id="registros-sin-los-tres-signos-vitales">7.2. Registros sin los tres signos vitales</h3>
-<p>Hay <strong>25 registros</strong> sin ningún signo disponible; <strong>2</strong> tienen fallecimiento Sí. Se repite la imputación excluyéndolos temporalmente de la copia, conservando la misma fórmula, métodos y configuración. El CSV permanece intacto.</p>
+<h3 class="anchored" data-anchor-id="registros-sin-los-tres-signos-vitales">Registros sin los tres signos vitales</h3>
+<p>Hay 25 registros sin ningún signo disponible; 2 tienen fallecimiento Sí. Se repite la imputación excluyéndolos temporalmente de la copia, conservando la misma fórmula, métodos y configuración. El CSV permanece intacto.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -3202,14 +3202,14 @@ Attaching package: &#39;mice&#39;</code></pre>
 </table>
 </div>
 </div>
-<p>La revisión utiliza <strong>830 registros</strong> y registra 0 incidencias en MICE. Las conclusiones cualitativas se mantienen. Esta comparación examina la influencia de ese patrón concreto; no evalúa todos los mecanismos de ausencia posibles ni sustituye un análisis de sensibilidad a MNAR.</p>
+<p>La revisión utiliza 830 registros y registra 0 incidencias en MICE. Las conclusiones cualitativas se mantienen. Esta comparación examina la influencia de ese patrón concreto; no evalúa todos los mecanismos de ausencia posibles ni sustituye un análisis de sensibilidad a MNAR.</p>
 </section>
 </section>
 <section id="conclusiones" class="level2">
 <h2 class="anchored" data-anchor-id="conclusiones">8. Conclusiones</h2>
 <ol type="1">
-<li>Aunque el CSV no contiene NA literales, la revisión de las banderas y de los valores identifica <strong>114 mediciones no disponibles en 51 registros</strong>. Se representaron como NA únicamente en la copia de trabajo.</li>
-<li>MICE generó <strong>20 conjuntos de 855 registros</strong>, con PMM para saturación, temperatura y presión media. Edad y fallecimiento estaban completos y no se imputaron. Se conservaron los valores disponibles.</li>
+<li>Aunque el CSV no contiene NA literales, la revisión de las banderas y de los valores identifica 114 mediciones no disponibles en 51 registros. Se representaron como NA únicamente en la copia de trabajo.</li>
+<li>MICE generó 20 conjuntos de 855 registros, con PMM para saturación, temperatura y presión media. Edad y fallecimiento estaban completos y no se imputaron. Se conservaron los valores disponibles.</li>
 <li>Los patrones, las trazas y las distribuciones permiten explorar las imputaciones. Los valores completados están dentro de los rangos de donantes, pero esto no demuestra recuperación de las mediciones reales.</li>
 <li>La regresión combinada encontró asociaciones de mayor edad, menor saturación y menor presión media con mayores odds de fallecimiento registrado. Para temperatura no hubo evidencia suficiente al nivel 0,05. Las asociaciones no son causales ni tienen interpretación automática como riesgo a un plazo específico.</li>
 <li>Las comparaciones con casos completos y sin los 25 registros carentes de signos mantuvieron las conclusiones principales. Persisten la incertidumbre sobre MAR, la calidad de mediciones extremas, la selección de variables y la forma lineal de sus asociaciones con el logit.</li>
@@ -3218,7 +3218,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <section id="fuentes" class="level2">
 <h2 class="anchored" data-anchor-id="fuentes">9. Fuentes</h2>
 <ul>
-<li>Base asignada al grupo 07: <strong>covid_19.csv</strong>, conservada sin modificaciones.</li>
+<li>Base asignada al grupo 07: covid_19.csv, conservada sin modificaciones.</li>
 <li>Guía de clase: <a href="https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/14_imput_mice.qmd">14_imput_mice.qmd</a>.</li>
 <li><a href="https://amices.org/mice/reference/mice.html">MICE: métodos, argumentos y matriz de predictores</a>.</li>
 <li><a href="https://amices.org/mice/reference/mice.impute.pmm.html">Predictive mean matching — PMM</a>.</li>
@@ -3718,9 +3718,9 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-34"><a href="#cb23-34" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-35"><a href="#cb23-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Objetivo y alcance</span></span>
 <span id="cb23-36"><a href="#cb23-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-37"><a href="#cb23-37" aria-hidden="true" tabindex="-1"></a>Se documentan la aplicación de imputación múltiple con **MICE** y la exploración de los valores imputados en **covid_19.csv**, base asignada al grupo 07. Como aplicación posterior, se combinan modelos logísticos para estudiar asociaciones de edad y signos vitales con el fallecimiento registrado.</span>
+<span id="cb23-37"><a href="#cb23-37" aria-hidden="true" tabindex="-1"></a>Se aplica imputación múltiple con MICE a la base covid_19.csv del grupo 07 y se exploran los valores imputados. Después se combinan modelos logísticos para estudiar la asociación de edad y signos vitales con el fallecimiento registrado.</span>
 <span id="cb23-38"><a href="#cb23-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-39"><a href="#cb23-39" aria-hidden="true" tabindex="-1"></a>El archivo no tiene celdas vacías codificadas como <span class="in">`NA`</span>, pero contiene **banderas que indican si una medición se realizó** y valores numéricos no utilizables. Primero se identifican esas situaciones; solo en una copia de análisis se representan como <span class="in">`NA`</span>. No se generan faltantes artificiales y el CSV original se conserva sin modificaciones.</span>
+<span id="cb23-39"><a href="#cb23-39" aria-hidden="true" tabindex="-1"></a>El archivo no tiene celdas vacías codificadas como <span class="in">`NA`</span>, pero contiene banderas que indican si una medición se realizó y valores numéricos no utilizables. Primero se identifican esas situaciones; solo en una copia de análisis se representan como <span class="in">`NA`</span>. No se generan faltantes artificiales y el CSV original se conserva sin modificaciones.</span>
 <span id="cb23-40"><a href="#cb23-40" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-41"><a href="#cb23-41" aria-hidden="true" tabindex="-1"></a>La selección de variables busca una aplicación interpretable: edad, saturación de oxígeno, temperatura, presión arterial media y fallecimiento. La imputación estima valores posibles; no recupera con certeza las mediciones desconocidas. El análisis es exploratorio y no valida una herramienta clínica ni demuestra causalidad.</span>
 <span id="cb23-42"><a href="#cb23-42" aria-hidden="true" tabindex="-1"></a></span>
@@ -3782,11 +3782,11 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-102"><a href="#cb23-102" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">&quot;Dimensiones y valores faltantes tal como están codificados en el CSV&quot;</span>)</span>
 <span id="cb23-103"><a href="#cb23-103" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb23-104"><a href="#cb23-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-105"><a href="#cb23-105" aria-hidden="true" tabindex="-1"></a>La base contiene **`r nrow(covid)` registros y `r ncol(covid)` columnas**. Un cero o un valor numérico almacenado no demuestra que exista una medición: se contrastan los signos vitales con sus indicadores de disponibilidad.</span>
+<span id="cb23-105"><a href="#cb23-105" aria-hidden="true" tabindex="-1"></a>La base contiene <span class="in">`r nrow(covid)`</span> registros y <span class="in">`r ncol(covid)`</span> columnas. Un cero o un valor numérico almacenado no demuestra que exista una medición: se contrastan los signos vitales con sus indicadores de disponibilidad.</span>
 <span id="cb23-106"><a href="#cb23-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-107"><a href="#cb23-107" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.1. Reglas de revisión</span></span>
+<span id="cb23-107"><a href="#cb23-107" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reglas de revisión</span></span>
 <span id="cb23-108"><a href="#cb23-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-109"><a href="#cb23-109" aria-hidden="true" tabindex="-1"></a>Se considera disponible un signo vital únicamente si su bandera es **Sí** y el valor pasa las siguientes reglas: saturación mayor que cero y no superior a 100; temperatura y presión media mayores que cero y finitas. Los valores que no cumplen se tratan como no utilizables en la copia. Se mantienen los demás extremos; no se recortan ni se sustituyen por cifras supuestas.</span>
+<span id="cb23-109"><a href="#cb23-109" aria-hidden="true" tabindex="-1"></a>Se considera disponible un signo vital únicamente si su bandera es Sí y el valor pasa las siguientes reglas: saturación mayor que cero y no superior a 100; temperatura y presión media mayores que cero y finitas. Los valores que no cumplen se tratan como no utilizables en la copia. Se mantienen los demás extremos; no se recortan ni se sustituyen por cifras supuestas.</span>
 <span id="cb23-110"><a href="#cb23-110" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-113"><a href="#cb23-113" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-114"><a href="#cb23-114" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: revisar-mediciones</span></span>
@@ -3814,9 +3814,9 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-136"><a href="#cb23-136" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Motivos para tratar un valor como no disponible&quot;</span>)</span>
 <span id="cb23-137"><a href="#cb23-137" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb23-138"><a href="#cb23-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-139"><a href="#cb23-139" aria-hidden="true" tabindex="-1"></a>Las dos primeras columnas de motivos no se solapan dentro de una misma variable. **Sí pueden coincidir varias ausencias en un mismo registro**, por lo que no se suman como si fueran personas distintas. Estas reglas no sustituyen una auditoría de la fuente clínica; se conservan los valores originales para permitir su revisión.</span>
+<span id="cb23-139"><a href="#cb23-139" aria-hidden="true" tabindex="-1"></a>Las dos primeras columnas de motivos no se solapan dentro de una misma variable. Sí pueden coincidir varias ausencias en un mismo registro, por lo que no se suman como si fueran personas distintas. Estas reglas no sustituyen una auditoría de la fuente clínica; se conservan los valores originales para permitir su revisión.</span>
 <span id="cb23-140"><a href="#cb23-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-141"><a href="#cb23-141" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.2. Variables para la imputación</span></span>
+<span id="cb23-141"><a href="#cb23-141" aria-hidden="true" tabindex="-1"></a><span class="fu">### Variables para la imputación</span></span>
 <span id="cb23-142"><a href="#cb23-142" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-145"><a href="#cb23-145" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-146"><a href="#cb23-146" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: datos-imputacion</span></span>
@@ -3844,13 +3844,13 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-168"><a href="#cb23-168" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Situación&quot;</span>, <span class="st">&quot;Registros&quot;</span>), <span class="at">caption =</span> <span class="st">&quot;Disponibilidad de información por registro&quot;</span>)</span>
 <span id="cb23-169"><a href="#cb23-169" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb23-170"><a href="#cb23-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-171"><a href="#cb23-171" aria-hidden="true" tabindex="-1"></a>Se identifican **`r sum(is.na(datos))` celdas no disponibles en `r sum(!completos)` registros**. Un análisis de casos completos utilizaría <span class="in">`r sum(completos)`</span> de <span class="in">`r nrow(datos)`</span> registros. Hay <span class="in">`r sum(sin_signos)`</span> registros sin ninguno de los tres signos vitales, aunque todos tienen edad y desenlace; su imputación depende especialmente de esa información y del modelo. Se revisa su influencia en la sección 7.</span>
+<span id="cb23-171"><a href="#cb23-171" aria-hidden="true" tabindex="-1"></a>Se identifican <span class="in">`r sum(is.na(datos))`</span> celdas no disponibles en <span class="in">`r sum(!completos)`</span> registros. Un análisis de casos completos utilizaría <span class="in">`r sum(completos)`</span> de <span class="in">`r nrow(datos)`</span> registros. Hay <span class="in">`r sum(sin_signos)`</span> registros sin ninguno de los tres signos vitales, aunque todos tienen edad y desenlace; su imputación depende especialmente de esa información y del modelo. Se revisa su influencia en la sección 7.</span>
 <span id="cb23-172"><a href="#cb23-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-173"><a href="#cb23-173" aria-hidden="true" tabindex="-1"></a>El fallecimiento está registrado en toda la base: **`r sum(datos$fallecido == &quot;Sí&quot;)` Sí y `r sum(datos$fallecido == &quot;No&quot;)` No**. El método para esa columna será vacío: **no se imputa el desenlace**. Los ceros de una medición no se convierten en desenlaces negativos.</span>
+<span id="cb23-173"><a href="#cb23-173" aria-hidden="true" tabindex="-1"></a>El fallecimiento está registrado en toda la base: <span class="in">`r sum(datos$fallecido == &quot;Sí&quot;)`</span> Sí y <span class="in">`r sum(datos$fallecido == &quot;No&quot;)`</span> No. El método para esa columna será vacío: no se imputa el desenlace. Los ceros de una medición no se convierten en desenlaces negativos.</span>
 <span id="cb23-174"><a href="#cb23-174" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-175"><a href="#cb23-175" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. Exploración antes de imputar</span></span>
 <span id="cb23-176"><a href="#cb23-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-177"><a href="#cb23-177" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.1. Patrones de ausencia</span></span>
+<span id="cb23-177"><a href="#cb23-177" aria-hidden="true" tabindex="-1"></a><span class="fu">### Patrones de ausencia</span></span>
 <span id="cb23-178"><a href="#cb23-178" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-181"><a href="#cb23-181" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-182"><a href="#cb23-182" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: mapa-faltantes</span></span>
@@ -3874,7 +3874,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-200"><a href="#cb23-200" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-201"><a href="#cb23-201" aria-hidden="true" tabindex="-1"></a>El patrón completamente azul corresponde a los registros completos. Las columnas de edad y fallecimiento son azules en todos los patrones porque no necesitan imputación. El mapa distingue las ausencias simultáneas de las aisladas; por sí solo no identifica la causa de la falta de medición.</span>
 <span id="cb23-202"><a href="#cb23-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-203"><a href="#cb23-203" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.2. Comparación de registros completos e incompletos</span></span>
+<span id="cb23-203"><a href="#cb23-203" aria-hidden="true" tabindex="-1"></a><span class="fu">### Comparación de registros completos e incompletos</span></span>
 <span id="cb23-204"><a href="#cb23-204" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-207"><a href="#cb23-207" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-208"><a href="#cb23-208" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: comparar-disponibilidad</span></span>
@@ -3893,13 +3893,13 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-221"><a href="#cb23-221" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-222"><a href="#cb23-222" aria-hidden="true" tabindex="-1"></a>En los registros incompletos, el denominador cambia según la variable: cada resumen utiliza solamente sus mediciones disponibles. El fallecimiento figura en <span class="in">`r sum(datos$fallecido[completos] == &quot;Sí&quot;)`</span> de los <span class="in">`r sum(completos)`</span> completos y en <span class="in">`r sum(datos$fallecido[!completos] == &quot;Sí&quot;)`</span> de los <span class="in">`r sum(!completos)`</span> incompletos. No se interpreta esta comparación descriptiva como una prueba de MCAR o MAR.</span>
 <span id="cb23-223"><a href="#cb23-223" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-224"><a href="#cb23-224" aria-hidden="true" tabindex="-1"></a>Se plantea la imputación bajo una hipótesis **MAR**, condicionada a las variables incluidas: después de considerar la información observada, la ausencia no dependería adicionalmente del valor desconocido. La decisión de medir puede relacionarse con gravedad, atención recibida u otras variables no incluidas. **MAR no puede verificarse con esta base**, y no se descarta ausencia informativa. Los resultados también dependen de cómo se trataron los valores no utilizables.</span>
+<span id="cb23-224"><a href="#cb23-224" aria-hidden="true" tabindex="-1"></a>Se plantea la imputación bajo una hipótesis MAR, condicionada a las variables incluidas: después de considerar la información observada, la ausencia no dependería adicionalmente del valor desconocido. La decisión de medir puede relacionarse con gravedad, atención recibida u otras variables no incluidas. MAR no puede verificarse con esta base, y no se descarta ausencia informativa. Los resultados también dependen de cómo se trataron los valores no utilizables.</span>
 <span id="cb23-225"><a href="#cb23-225" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-226"><a href="#cb23-226" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. Aplicación de imputación múltiple con MICE</span></span>
 <span id="cb23-227"><a href="#cb23-227" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-228"><a href="#cb23-228" aria-hidden="true" tabindex="-1"></a><span class="fu">### 4.1. Métodos y escalas</span></span>
+<span id="cb23-228"><a href="#cb23-228" aria-hidden="true" tabindex="-1"></a><span class="fu">### Métodos y escalas</span></span>
 <span id="cb23-229"><a href="#cb23-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-230"><a href="#cb23-230" aria-hidden="true" tabindex="-1"></a>Se usa **PMM** para los tres signos vitales: toma valores de donantes observados con predicciones cercanas. Edad y fallecimiento permanecen sin cambios, pero aportan información para imputar. Las banderas sirven para reconocer la disponibilidad; no se incorporan como sustitutos de los signos. <span class="co">[</span><span class="ot">Documentación de PMM</span><span class="co">](https://amices.org/mice/reference/mice.impute.pmm.html)</span>.</span>
+<span id="cb23-230"><a href="#cb23-230" aria-hidden="true" tabindex="-1"></a>Se usa PMM para los tres signos vitales: toma valores de donantes observados con predicciones cercanas. Edad y fallecimiento permanecen sin cambios, pero aportan información para imputar. Las banderas sirven para reconocer la disponibilidad; no se incorporan como sustitutos de los signos. <span class="co">[</span><span class="ot">Documentación de PMM</span><span class="co">](https://amices.org/mice/reference/mice.impute.pmm.html)</span>.</span>
 <span id="cb23-231"><a href="#cb23-231" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-234"><a href="#cb23-234" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-235"><a href="#cb23-235" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: metodos</span></span>
@@ -3916,9 +3916,9 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-246"><a href="#cb23-246" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-247"><a href="#cb23-247" aria-hidden="true" tabindex="-1"></a>Dividir entre 10 o entre 5 cambia la unidad de interpretación, no la medición del registro. En la regresión, una unidad de edad representa diez años; una de saturación, cinco puntos porcentuales; una de presión media, diez unidades del archivo. La temperatura conserva su escala registrada.</span>
 <span id="cb23-248"><a href="#cb23-248" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-249"><a href="#cb23-249" aria-hidden="true" tabindex="-1"></a><span class="fu">### 4.2. Ejecución y comprobaciones</span></span>
+<span id="cb23-249"><a href="#cb23-249" aria-hidden="true" tabindex="-1"></a><span class="fu">### Ejecución y comprobaciones</span></span>
 <span id="cb23-250"><a href="#cb23-250" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-251"><a href="#cb23-251" aria-hidden="true" tabindex="-1"></a>Se emplean **20 imputaciones**, **20 iteraciones** y **semilla 3**, siguiendo la configuración de la guía de clase. Las imputaciones son versiones alternativas de los mismos registros, no pacientes adicionales. La matriz de predictores tiene la diagonal en cero para que una variable no se utilice como predictor de sí misma. <span class="co">[</span><span class="ot">Documentación de MICE</span><span class="co">](https://amices.org/mice/reference/mice.html)</span>.</span>
+<span id="cb23-251"><a href="#cb23-251" aria-hidden="true" tabindex="-1"></a>Se emplean 20 imputaciones, 20 iteraciones y semilla 3, siguiendo la configuración de la guía de clase. Las imputaciones son versiones alternativas de los mismos registros, no pacientes adicionales. La matriz de predictores tiene la diagonal en cero para que una variable no se utilice como predictor de sí misma. <span class="co">[</span><span class="ot">Documentación de MICE</span><span class="co">](https://amices.org/mice/reference/mice.html)</span>.</span>
 <span id="cb23-252"><a href="#cb23-252" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-255"><a href="#cb23-255" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-256"><a href="#cb23-256" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ejecutar-imputacion</span></span>
@@ -3943,11 +3943,11 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-275"><a href="#cb23-275" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (n_eventos <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="fu">kable</span>(imputados<span class="sc">$</span>loggedEvents)</span>
 <span id="cb23-276"><a href="#cb23-276" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb23-277"><a href="#cb23-277" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-278"><a href="#cb23-278" aria-hidden="true" tabindex="-1"></a>Se completaron las tres variables con mediciones faltantes y se conservaron los valores disponibles de todas las columnas. MICE registra **`r n_eventos` incidencias** en <span class="in">`loggedEvents`</span>; ese control comprueba aspectos de la ejecución, pero no demuestra que las estimaciones individuales sean verdaderas ni que MAR se cumpla.</span>
+<span id="cb23-278"><a href="#cb23-278" aria-hidden="true" tabindex="-1"></a>Se completaron las tres variables con mediciones faltantes y se conservaron los valores disponibles de todas las columnas. MICE registra <span class="in">`r n_eventos`</span> incidencias en <span class="in">`loggedEvents`</span>; ese control comprueba aspectos de la ejecución, pero no demuestra que las estimaciones individuales sean verdaderas ni que MAR se cumpla.</span>
 <span id="cb23-279"><a href="#cb23-279" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-280"><a href="#cb23-280" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Exploración de los datos imputados</span></span>
 <span id="cb23-281"><a href="#cb23-281" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-282"><a href="#cb23-282" aria-hidden="true" tabindex="-1"></a><span class="fu">### 5.1. Evolución de las cadenas</span></span>
+<span id="cb23-282"><a href="#cb23-282" aria-hidden="true" tabindex="-1"></a><span class="fu">### Evolución de las cadenas</span></span>
 <span id="cb23-283"><a href="#cb23-283" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-286"><a href="#cb23-286" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-287"><a href="#cb23-287" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: cadenas</span></span>
@@ -3975,7 +3975,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-309"><a href="#cb23-309" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-310"><a href="#cb23-310" aria-hidden="true" tabindex="-1"></a>Las líneas se entremezclan y oscilan en bandas comparables, sin una tendencia sostenida evidente durante toda la ejecución. Se espera variación porque la imputación incorpora incertidumbre. Esta inspección es visual, no una prueba formal de convergencia ni una comprobación del mecanismo de ausencia.</span>
 <span id="cb23-311"><a href="#cb23-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-312"><a href="#cb23-312" aria-hidden="true" tabindex="-1"></a><span class="fu">### 5.2. Distribuciones observadas e imputadas</span></span>
+<span id="cb23-312"><a href="#cb23-312" aria-hidden="true" tabindex="-1"></a><span class="fu">### Distribuciones observadas e imputadas</span></span>
 <span id="cb23-313"><a href="#cb23-313" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-316"><a href="#cb23-316" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-317"><a href="#cb23-317" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: cajas-imputaciones</span></span>
@@ -4003,7 +4003,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-339"><a href="#cb23-339" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;bottom&quot;</span>)</span>
 <span id="cb23-340"><a href="#cb23-340" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb23-341"><a href="#cb23-341" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-342"><a href="#cb23-342" aria-hidden="true" tabindex="-1"></a>La caja azul contiene las mediciones disponibles. Las cajas naranjas contienen **solamente los valores imputados en cada versión**, no todas las observaciones. Se observa variación entre imputaciones; las distribuciones no tienen que ser idénticas, porque los registros con información incompleta pueden diferir de los demás.</span>
+<span id="cb23-342"><a href="#cb23-342" aria-hidden="true" tabindex="-1"></a>La caja azul contiene las mediciones disponibles. Las cajas naranjas contienen solamente los valores imputados en cada versión, no todas las observaciones. Se observa variación entre imputaciones; las distribuciones no tienen que ser idénticas, porque los registros con información incompleta pueden diferir de los demás.</span>
 <span id="cb23-343"><a href="#cb23-343" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-346"><a href="#cb23-346" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-347"><a href="#cb23-347" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: rangos</span></span>
@@ -4022,7 +4022,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-360"><a href="#cb23-360" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-361"><a href="#cb23-361" aria-hidden="true" tabindex="-1"></a>Las imputaciones permanecen dentro de los rangos de los donantes observados, como corresponde a PMM. Esto no significa que cada valor sea clínicamente correcto. Los extremos disponibles se mantienen, por lo que pueden influir tanto en la imputación como en la regresión.</span>
 <span id="cb23-362"><a href="#cb23-362" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-363"><a href="#cb23-363" aria-hidden="true" tabindex="-1"></a><span class="fu">### 5.3. Conservación del desenlace</span></span>
+<span id="cb23-363"><a href="#cb23-363" aria-hidden="true" tabindex="-1"></a><span class="fu">### Conservación del desenlace</span></span>
 <span id="cb23-364"><a href="#cb23-364" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-367"><a href="#cb23-367" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-368"><a href="#cb23-368" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: desenlace-conservado</span></span>
@@ -4040,9 +4040,9 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-380"><a href="#cb23-380" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-381"><a href="#cb23-381" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. Aplicación posterior: regresión logística</span></span>
 <span id="cb23-382"><a href="#cb23-382" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-383"><a href="#cb23-383" aria-hidden="true" tabindex="-1"></a><span class="fu">### 6.1. Ajuste y combinación</span></span>
+<span id="cb23-383"><a href="#cb23-383" aria-hidden="true" tabindex="-1"></a><span class="fu">### Ajuste y combinación</span></span>
 <span id="cb23-384"><a href="#cb23-384" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-385"><a href="#cb23-385" aria-hidden="true" tabindex="-1"></a>Se analiza el fallecimiento registrado (**Sí**) mediante la misma fórmula en cada versión: edad, saturación, temperatura y presión media. La hipótesis nula de cada coeficiente equivale a OR = 1; el nivel de significación es 0,05. La interpretación es ajustada por los otros tres predictores, no por todos los posibles factores clínicos.</span>
+<span id="cb23-385"><a href="#cb23-385" aria-hidden="true" tabindex="-1"></a>Se analiza el fallecimiento registrado (Sí) mediante la misma fórmula en cada versión: edad, saturación, temperatura y presión media. La hipótesis nula de cada coeficiente equivale a OR = 1; el nivel de significación es 0,05. La interpretación es ajustada por los otros tres predictores, no por todos los posibles factores clínicos.</span>
 <span id="cb23-386"><a href="#cb23-386" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-389"><a href="#cb23-389" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-390"><a href="#cb23-390" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: modelos</span></span>
@@ -4066,14 +4066,14 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-408"><a href="#cb23-408" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-409"><a href="#cb23-409" aria-hidden="true" tabindex="-1"></a><span class="in">`with()`</span> ajusta los modelos y <span class="in">`pool()`</span> combina sus coeficientes e incertidumbre con las reglas de Rubin. La combinación se realiza en la escala logística y después se exponencia para obtener OR. No se promedian directamente las OR ni se apilan las veinte versiones como pacientes independientes. <span class="co">[</span><span class="ot">Documentación de pool</span><span class="co">](https://amices.org/mice/reference/pool.html)</span>.</span>
 <span id="cb23-410"><a href="#cb23-410" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-411"><a href="#cb23-411" aria-hidden="true" tabindex="-1"></a><span class="fu">### 6.2. Interpretación de las asociaciones</span></span>
+<span id="cb23-411"><a href="#cb23-411" aria-hidden="true" tabindex="-1"></a><span class="fu">### Interpretación de las asociaciones</span></span>
 <span id="cb23-412"><a href="#cb23-412" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-413"><a href="#cb23-413" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Edad:** por diez años adicionales, la OR ajustada es **`r tabla_modelo$OR[1]`**, con IC del 95 % **`r tabla_modelo$IC95[1]`** y p **`r tabla_modelo$Valor_p[1]`**. Se observa una asociación positiva con las odds de fallecimiento registrado.</span>
-<span id="cb23-414"><a href="#cb23-414" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Saturación:** por cinco puntos porcentuales adicionales, la OR es **`r tabla_modelo$OR[2]`**, IC del 95 % **`r tabla_modelo$IC95[2]`**, p **`r tabla_modelo$Valor_p[2]`**. La asociación es inversa bajo este modelo.</span>
-<span id="cb23-415"><a href="#cb23-415" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Temperatura:** por una unidad adicional en la escala del archivo, la OR es **`r tabla_modelo$OR[3]`**, IC del 95 % **`r tabla_modelo$IC95[3]`**, p = **`r tabla_modelo$Valor_p[3]`**. El intervalo incluye 1: no se encuentra evidencia suficiente de asociación al nivel 0,05, sin demostrar que la asociación sea exactamente nula.</span>
-<span id="cb23-416"><a href="#cb23-416" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Presión arterial media:** por diez unidades adicionales, la OR es **`r tabla_modelo$OR[4]`**, IC del 95 % **`r tabla_modelo$IC95[4]`**, p **`r tabla_modelo$Valor_p[4]`**. Se observa una asociación inversa.</span>
+<span id="cb23-413"><a href="#cb23-413" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Edad: por diez años adicionales, la OR ajustada es <span class="in">`r tabla_modelo$OR[1]`</span>, con IC del 95 % <span class="in">`r tabla_modelo$IC95[1]`</span> y p <span class="in">`r tabla_modelo$Valor_p[1]`</span>. Se observa una asociación positiva con las odds de fallecimiento registrado.</span>
+<span id="cb23-414"><a href="#cb23-414" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Saturación: por cinco puntos porcentuales adicionales, la OR es <span class="in">`r tabla_modelo$OR[2]`</span>, IC del 95 % <span class="in">`r tabla_modelo$IC95[2]`</span>, p <span class="in">`r tabla_modelo$Valor_p[2]`</span>. La asociación es inversa bajo este modelo.</span>
+<span id="cb23-415"><a href="#cb23-415" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Temperatura: por una unidad adicional en la escala del archivo, la OR es <span class="in">`r tabla_modelo$OR[3]`</span>, IC del 95 % <span class="in">`r tabla_modelo$IC95[3]`</span>, p = <span class="in">`r tabla_modelo$Valor_p[3]`</span>. El intervalo incluye 1: no se encuentra evidencia suficiente de asociación al nivel 0,05, sin demostrar que la asociación sea exactamente nula.</span>
+<span id="cb23-416"><a href="#cb23-416" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Presión arterial media: por diez unidades adicionales, la OR es <span class="in">`r tabla_modelo$OR[4]`</span>, IC del 95 % <span class="in">`r tabla_modelo$IC95[4]`</span>, p <span class="in">`r tabla_modelo$Valor_p[4]`</span>. Se observa una asociación inversa.</span>
 <span id="cb23-417"><a href="#cb23-417" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-418"><a href="#cb23-418" aria-hidden="true" tabindex="-1"></a>Las **odds** son la probabilidad del evento dividida entre la probabilidad de su ausencia. La OR no es un riesgo relativo y no significa que la probabilidad se multiplique por esa cifra. Una asociación inversa no prueba que aumentar una medición mediante una intervención reduzca la mortalidad. El archivo no permite establecer un plazo de riesgo ni validar predicciones en una muestra independiente.</span>
+<span id="cb23-418"><a href="#cb23-418" aria-hidden="true" tabindex="-1"></a>Las odds son la probabilidad del evento dividida entre la probabilidad de su ausencia. La OR no es un riesgo relativo y no significa que la probabilidad se multiplique por esa cifra. Una asociación inversa no prueba que aumentar una medición mediante una intervención reduzca la mortalidad. El archivo no permite establecer un plazo de riesgo ni validar predicciones en una muestra independiente.</span>
 <span id="cb23-419"><a href="#cb23-419" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-422"><a href="#cb23-422" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-423"><a href="#cb23-423" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fmi</span></span>
@@ -4086,7 +4086,7 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-430"><a href="#cb23-430" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-431"><a href="#cb23-431" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7. Comparación con casos completos y revisión adicional</span></span>
 <span id="cb23-432"><a href="#cb23-432" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-433"><a href="#cb23-433" aria-hidden="true" tabindex="-1"></a><span class="fu">### 7.1. Casos completos</span></span>
+<span id="cb23-433"><a href="#cb23-433" aria-hidden="true" tabindex="-1"></a><span class="fu">### Casos completos</span></span>
 <span id="cb23-434"><a href="#cb23-434" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-437"><a href="#cb23-437" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-438"><a href="#cb23-438" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: casos-completos</span></span>
@@ -4110,9 +4110,9 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-456"><a href="#cb23-456" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-457"><a href="#cb23-457" aria-hidden="true" tabindex="-1"></a>Los resultados mantienen el mismo sentido y las mismas decisiones al nivel 0,05 en ambos análisis: edad, saturación y presión media muestran asociación; temperatura no alcanza ese criterio. Los intervalos de casos completos son de Wald y los de imputación consideran la incertidumbre entre versiones. Su parecido no demuestra ausencia de sesgo ni confirma MAR.</span>
 <span id="cb23-458"><a href="#cb23-458" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-459"><a href="#cb23-459" aria-hidden="true" tabindex="-1"></a><span class="fu">### 7.2. Registros sin los tres signos vitales</span></span>
+<span id="cb23-459"><a href="#cb23-459" aria-hidden="true" tabindex="-1"></a><span class="fu">### Registros sin los tres signos vitales</span></span>
 <span id="cb23-460"><a href="#cb23-460" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-461"><a href="#cb23-461" aria-hidden="true" tabindex="-1"></a>Hay **`r sum(sin_signos)` registros** sin ningún signo disponible; **`r sum(datos$fallecido[sin_signos] == &quot;Sí&quot;)`** tienen fallecimiento Sí. Se repite la imputación excluyéndolos temporalmente de la copia, conservando la misma fórmula, métodos y configuración. El CSV permanece intacto.</span>
+<span id="cb23-461"><a href="#cb23-461" aria-hidden="true" tabindex="-1"></a>Hay <span class="in">`r sum(sin_signos)`</span> registros sin ningún signo disponible; <span class="in">`r sum(datos$fallecido[sin_signos] == &quot;Sí&quot;)`</span> tienen fallecimiento Sí. Se repite la imputación excluyéndolos temporalmente de la copia, conservando la misma fórmula, métodos y configuración. El CSV permanece intacto.</span>
 <span id="cb23-462"><a href="#cb23-462" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-465"><a href="#cb23-465" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb23-466"><a href="#cb23-466" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: sensibilidad</span></span>
@@ -4133,19 +4133,19 @@ Attaching package: &#39;mice&#39;</code></pre>
 <span id="cb23-481"><a href="#cb23-481" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">&quot;OR (IC 95 %) al excluir los registros sin los tres signos&quot;</span>)</span>
 <span id="cb23-482"><a href="#cb23-482" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb23-483"><a href="#cb23-483" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-484"><a href="#cb23-484" aria-hidden="true" tabindex="-1"></a>La revisión utiliza **`r nrow(datos_sens)` registros** y registra <span class="in">`r eventos_sens`</span> incidencias en MICE. Las conclusiones cualitativas se mantienen. Esta comparación examina la influencia de ese patrón concreto; no evalúa todos los mecanismos de ausencia posibles ni sustituye un análisis de sensibilidad a MNAR.</span>
+<span id="cb23-484"><a href="#cb23-484" aria-hidden="true" tabindex="-1"></a>La revisión utiliza <span class="in">`r nrow(datos_sens)`</span> registros y registra <span class="in">`r eventos_sens`</span> incidencias en MICE. Las conclusiones cualitativas se mantienen. Esta comparación examina la influencia de ese patrón concreto; no evalúa todos los mecanismos de ausencia posibles ni sustituye un análisis de sensibilidad a MNAR.</span>
 <span id="cb23-485"><a href="#cb23-485" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-486"><a href="#cb23-486" aria-hidden="true" tabindex="-1"></a><span class="fu">## 8. Conclusiones</span></span>
 <span id="cb23-487"><a href="#cb23-487" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-488"><a href="#cb23-488" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Aunque el CSV no contiene NA literales, la revisión de las banderas y de los valores identifica **`r sum(is.na(datos))` mediciones no disponibles en `r sum(!completos)` registros**. Se representaron como NA únicamente en la copia de trabajo.</span>
-<span id="cb23-489"><a href="#cb23-489" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>MICE generó **20 conjuntos de `r nrow(datos)` registros**, con PMM para saturación, temperatura y presión media. Edad y fallecimiento estaban completos y no se imputaron. Se conservaron los valores disponibles.</span>
+<span id="cb23-488"><a href="#cb23-488" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Aunque el CSV no contiene NA literales, la revisión de las banderas y de los valores identifica <span class="in">`r sum(is.na(datos))`</span> mediciones no disponibles en <span class="in">`r sum(!completos)`</span> registros. Se representaron como NA únicamente en la copia de trabajo.</span>
+<span id="cb23-489"><a href="#cb23-489" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>MICE generó 20 conjuntos de <span class="in">`r nrow(datos)`</span> registros, con PMM para saturación, temperatura y presión media. Edad y fallecimiento estaban completos y no se imputaron. Se conservaron los valores disponibles.</span>
 <span id="cb23-490"><a href="#cb23-490" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Los patrones, las trazas y las distribuciones permiten explorar las imputaciones. Los valores completados están dentro de los rangos de donantes, pero esto no demuestra recuperación de las mediciones reales.</span>
 <span id="cb23-491"><a href="#cb23-491" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>La regresión combinada encontró asociaciones de mayor edad, menor saturación y menor presión media con mayores odds de fallecimiento registrado. Para temperatura no hubo evidencia suficiente al nivel 0,05. Las asociaciones no son causales ni tienen interpretación automática como riesgo a un plazo específico.</span>
 <span id="cb23-492"><a href="#cb23-492" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Las comparaciones con casos completos y sin los <span class="in">`r sum(sin_signos)`</span> registros carentes de signos mantuvieron las conclusiones principales. Persisten la incertidumbre sobre MAR, la calidad de mediciones extremas, la selección de variables y la forma lineal de sus asociaciones con el logit.</span>
 <span id="cb23-493"><a href="#cb23-493" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-494"><a href="#cb23-494" aria-hidden="true" tabindex="-1"></a><span class="fu">## 9. Fuentes</span></span>
 <span id="cb23-495"><a href="#cb23-495" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-496"><a href="#cb23-496" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Base asignada al grupo 07: **covid_19.csv**, conservada sin modificaciones.</span>
+<span id="cb23-496"><a href="#cb23-496" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Base asignada al grupo 07: covid_19.csv, conservada sin modificaciones.</span>
 <span id="cb23-497"><a href="#cb23-497" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Guía de clase: <span class="co">[</span><span class="ot">14_imput_mice.qmd</span><span class="co">](https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/14_imput_mice.qmd)</span>.</span>
 <span id="cb23-498"><a href="#cb23-498" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">MICE: métodos, argumentos y matriz de predictores</span><span class="co">](https://amices.org/mice/reference/mice.html)</span>.</span>
 <span id="cb23-499"><a href="#cb23-499" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Predictive mean matching — PMM</span><span class="co">](https://amices.org/mice/reference/mice.impute.pmm.html)</span>.</span>

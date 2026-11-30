@@ -2215,7 +2215,7 @@ vertical-align: -.125em;
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul class="collapse">
-  <li><a href="#pregunta-y-procedimiento-de-la-clase" id="toc-pregunta-y-procedimiento-de-la-clase" class="nav-link active" data-scroll-target="#pregunta-y-procedimiento-de-la-clase">1. Pregunta y procedimiento de la clase</a></li>
+  <li><a href="#pregunta-y-procedimiento" id="toc-pregunta-y-procedimiento" class="nav-link active" data-scroll-target="#pregunta-y-procedimiento">1. Pregunta y procedimiento</a></li>
   <li><a href="#importación-y-revisión-de-los-datos" id="toc-importación-y-revisión-de-los-datos" class="nav-link" data-scroll-target="#importación-y-revisión-de-los-datos">2. Importación y revisión de los datos</a></li>
   <li><a href="#estandarización-y-distancias" id="toc-estandarización-y-distancias" class="nav-link" data-scroll-target="#estandarización-y-distancias">3. Estandarización y distancias</a></li>
   <li><a href="#elección-del-número-de-grupos" id="toc-elección-del-número-de-grupos" class="nav-link" data-scroll-target="#elección-del-número-de-grupos">4. Elección del número de grupos</a></li>
@@ -2261,10 +2261,10 @@ vertical-align: -.125em;
 
 <p><strong>Curso:</strong> Sistematización y métodos estadísticos<br>
 <strong>Docente:</strong> Dr. Castro López, Segundo Vicente</p>
-<section id="pregunta-y-procedimiento-de-la-clase" class="level2">
-<h2 class="anchored" data-anchor-id="pregunta-y-procedimiento-de-la-clase">1. Pregunta y procedimiento de la clase</h2>
+<section id="pregunta-y-procedimiento" class="level2">
+<h2 class="anchored" data-anchor-id="pregunta-y-procedimiento">1. Pregunta y procedimiento</h2>
 <p>¿Qué perfiles de edad y signos vitales se pueden reconocer en los registros de COVID-19? Se aplican agrupamiento jerárquico, k-means y una representación mediante componentes principales (PCA).</p>
-<p>La clase del sábado 21 de noviembre de 2026 corresponde a la PC 4.1. Alrededor de <strong>00:41:09</strong>, el docente indica revisar la base asignada al grupo y utilizarla si permite desarrollar el procedimiento, con interpretación de los resultados. Por eso se utiliza <strong>covid_19.csv</strong>, la base del grupo 07.</p>
+<p>Se utiliza la base covid_19.csv, asignada al grupo 07.</p>
 <p>Se seleccionan cuatro variables numéricas: edad, saturación de oxígeno, temperatura y presión arterial media. El análisis describe similitudes en estas mediciones. No se utilizan el fallecimiento, los días de hospitalización ni las puntuaciones de severidad para construir los grupos.</p>
 </section>
 <section id="importación-y-revisión-de-los-datos" class="level2">
@@ -2341,7 +2341,7 @@ vertical-align: -.125em;
 </div>
 <p>La base tiene 855 registros y 85 columnas. Tener un número en una celda no garantiza que sea una medición disponible: el archivo contiene indicadores que señalan si cada signo vital fue medido. Estos indicadores se revisan antes de calcular distancias.</p>
 <section id="mediciones-disponibles-y-valores-excluidos" class="level3">
-<h3 class="anchored" data-anchor-id="mediciones-disponibles-y-valores-excluidos">2.1. Mediciones disponibles y valores excluidos</h3>
+<h3 class="anchored" data-anchor-id="mediciones-disponibles-y-valores-excluidos">Mediciones disponibles y valores excluidos</h3>
 <p>Se respeta la categoría “Sí” en cada indicador de medición. Además, se consideran no utilizables las saturaciones menores o iguales a cero o superiores a 100, las temperaturas menores o iguales a cero y las presiones medias menores o iguales a cero. Son reglas básicas de revisión para este ejercicio; no sustituyen una auditoría del registro clínico.</p>
 <div class="cell">
 <details class="code-fold">
@@ -2462,14 +2462,14 @@ vertical-align: -.125em;
 </table>
 </div>
 </div>
-<p><strong>Interpretación.</strong> Hay 805 registros con las tres mediciones declaradas disponibles. La revisión de los valores excluye un registro adicional, cuya temperatura es −17,78. Finalmente se analizan <strong>804 registros</strong>, con cuatro variables completas, y se excluyen 51.</p>
+<p>Interpretación. Hay 805 registros con las tres mediciones declaradas disponibles. La revisión de los valores excluye un registro adicional, cuya temperatura es −17,78. Finalmente se analizan 804 registros, con cuatro variables completas, y se excluyen 51.</p>
 <p>Las exclusiones por variable se solapan, de modo que no se deben sumar como si fueran registros diferentes. Los valores no se reemplazan por ceros ni por promedios, y el CSV original se conserva. También se mantienen los extremos positivos que pasan estas reglas; la solución puede ser sensible a ellos.</p>
 </section>
 </section>
 <section id="estandarización-y-distancias" class="level2">
 <h2 class="anchored" data-anchor-id="estandarización-y-distancias">3. Estandarización y distancias</h2>
 <section id="comparación-de-las-escalas" class="level3">
-<h3 class="anchored" data-anchor-id="comparación-de-las-escalas">3.1. Comparación de las escalas</h3>
+<h3 class="anchored" data-anchor-id="comparación-de-las-escalas">Comparación de las escalas</h3>
 <p>La edad y los signos vitales tienen escalas diferentes. Se resta la media y se divide por la desviación estándar muestral de cada variable:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub></mrow><msub><mi>s</mi><mi>j</mi></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}.
@@ -2604,10 +2604,10 @@ z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}.
 </table>
 </div>
 </div>
-<p><strong>Lectura.</strong> Un valor estandarizado positivo está por encima de la media de los registros incluidos; uno negativo está por debajo. Los nombres de fila permiten identificar su posición en el CSV original, pero no entran como una variable del modelo.</p>
+<p>Lectura. Un valor estandarizado positivo está por encima de la media de los registros incluidos; uno negativo está por debajo. Los nombres de fila permiten identificar su posición en el CSV original, pero no entran como una variable del modelo.</p>
 </section>
 <section id="distancia-euclidiana" class="level3">
-<h3 class="anchored" data-anchor-id="distancia-euclidiana">3.2. Distancia euclidiana</h3>
+<h3 class="anchored" data-anchor-id="distancia-euclidiana">Distancia euclidiana</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2679,8 +2679,8 @@ z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}.
 </section>
 <section id="elección-del-número-de-grupos" class="level2">
 <h2 class="anchored" data-anchor-id="elección-del-número-de-grupos">4. Elección del número de grupos</h2>
-<p>Se prueban de uno a ocho grupos. La <strong>WSS</strong> mide la suma de cuadrados de las distancias de los registros a sus centros. La curva del codo ayuda a identificar cuándo disminuye el beneficio de añadir grupos.</p>
-<p>Se añade la <strong>silueta media</strong> para examinar la separación: valores próximos a 1 indican mayor separación y valores próximos a 0 indican solapamiento. Un valor negativo señala un registro más próximo, en promedio, a otro grupo. La silueta no se define para un solo grupo; por eso aparece NA en k = 1.</p>
+<p>Se prueban de uno a ocho grupos. La WSS mide la suma de cuadrados de las distancias de los registros a sus centros. La curva del codo ayuda a identificar cuándo disminuye el beneficio de añadir grupos.</p>
+<p>Se añade la silueta media para examinar la separación: valores próximos a 1 indican mayor separación y valores próximos a 0 indican solapamiento. Un valor negativo señala un registro más próximo, en promedio, a otro grupo. La silueta no se define para un solo grupo; por eso aparece NA en k = 1.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2771,12 +2771,12 @@ z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}.
 </div>
 </div>
 </div>
-<p><strong>Decisión.</strong> Se conservan <strong>5 grupos</strong>. La WSS pasa de 1 809,52 con cuatro grupos a 1 541,11 con cinco, y a 1 406,54 con seis. El beneficio adicional se reduce después de cinco grupos.</p>
+<p>Decisión. Se conservan 5 grupos. La WSS pasa de 1 809,52 con cuatro grupos a 1 541,11 con cinco, y a 1 406,54 con seis. El beneficio adicional se reduce después de cinco grupos.</p>
 <p>La silueta media con cinco grupos es 0,227, la mayor entre las soluciones evaluadas. Sin embargo, su diferencia con otras soluciones es pequeña y la separación es limitada. Se considera una elección exploratoria, no evidencia de cinco categorías clínicas naturales.</p>
 </section>
 <section id="agrupamiento-jerárquico" class="level2">
 <h2 class="anchored" data-anchor-id="agrupamiento-jerárquico">5. Agrupamiento jerárquico</h2>
-<p>Se utiliza <strong>Ward.D2</strong>, que fusiona grupos buscando minimizar el aumento de variación dentro de ellos. Se corta el árbol en el mismo número de grupos para comparar ambos métodos.</p>
+<p>Se utiliza Ward.D2, que fusiona grupos buscando minimizar el aumento de variación dentro de ellos. Se corta el árbol en el mismo número de grupos para comparar ambos métodos.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2797,7 +2797,7 @@ z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}.
 </div>
 </div>
 </div>
-<p><strong>Cómo se lee.</strong> Cada extremo inferior representa un registro. Las ramas indican las uniones sucesivas; las uniones altas representan fusiones de mayor costo según Ward. Los rectángulos muestran el corte elegido. El eje horizontal es el orden del árbol, no un tiempo de seguimiento.</p>
+<p>Cómo se lee. Cada extremo inferior representa un registro. Las ramas indican las uniones sucesivas; las uniones altas representan fusiones de mayor costo según Ward. Los rectángulos muestran el corte elegido. El eje horizontal es el orden del árbol, no un tiempo de seguimiento.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -2874,7 +2874,7 @@ z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}.
 <section id="k-means-y-descripción-de-perfiles" class="level2">
 <h2 class="anchored" data-anchor-id="k-means-y-descripción-de-perfiles">6. K-means y descripción de perfiles</h2>
 <section id="ajuste-y-tamaños" class="level3">
-<h3 class="anchored" data-anchor-id="ajuste-y-tamaños">6.1. Ajuste y tamaños</h3>
+<h3 class="anchored" data-anchor-id="ajuste-y-tamaños">Ajuste y tamaños</h3>
 <p>Se usa la semilla 123 para reproducir la inicialización. Con <code>nstart = 25</code> se prueban 25 conjuntos iniciales de centros y se conserva la solución con menor WSS. <code>iter.max = 100</code> da margen para que el algoritmo converja.</p>
 <div class="cell">
 <details class="code-fold">
@@ -2938,11 +2938,11 @@ z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}.
 </table>
 </div>
 </div>
-<p><strong>Interpretación.</strong> Los grupos contienen 189, 280, 146, 32, 157 registros. La WSS total es 1 541,11 y la proporción de suma de cuadrados entre grupos respecto a la total es 52,02 %. Esta proporción describe dispersión; no es una exactitud predictiva.</p>
+<p>Interpretación. Los grupos contienen 189, 280, 146, 32, 157 registros. La WSS total es 1 541,11 y la proporción de suma de cuadrados entre grupos respecto a la total es 52,02 %. Esta proporción describe dispersión; no es una exactitud predictiva.</p>
 <p>Hay 45 registros con silueta negativa. Su presencia indica que la separación no es perfecta y que existen asignaciones próximas a otros grupos.</p>
 </section>
 <section id="centros-estandarizados-y-medias-originales" class="level3">
-<h3 class="anchored" data-anchor-id="centros-estandarizados-y-medias-originales">6.2. Centros estandarizados y medias originales</h3>
+<h3 class="anchored" data-anchor-id="centros-estandarizados-y-medias-originales">Centros estandarizados y medias originales</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -3055,11 +3055,11 @@ z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}.
 </div>
 <p>En el primer cuadro, un centro positivo está por encima de la media general del análisis y uno negativo está por debajo. El segundo cuadro permite volver a los valores registrados. PAM significa presión arterial media.</p>
 <ul>
-<li><strong>Grupo 1 (n = 189):</strong> edad media 73,79 y PAM media 69,29. Destaca por mayor edad y una presión media más baja que los grupos 2, 3 y 5.</li>
-<li><strong>Grupo 2 (n = 280):</strong> edad media 70,30, saturación 95,04 y PAM 97,31. Es el grupo más numeroso y tiene la mayor PAM media.</li>
-<li><strong>Grupo 3 (n = 146):</strong> presenta la mayor temperatura media, 38,75, con edad media 61,57.</li>
-<li><strong>Grupo 4 (n = 32):</strong> tiene la menor saturación media, 65,47. Es un conjunto pequeño y sensible a mediciones extremas, que requiere especial cautela al interpretarlo.</li>
-<li><strong>Grupo 5 (n = 157):</strong> presenta la menor edad media, 39,97, con saturación media de 95,74.</li>
+<li>Grupo 1 (n = 189): edad media 73,79 y PAM media 69,29. Destaca por mayor edad y una presión media más baja que los grupos 2, 3 y 5.</li>
+<li>Grupo 2 (n = 280): edad media 70,30, saturación 95,04 y PAM 97,31. Es el grupo más numeroso y tiene la mayor PAM media.</li>
+<li>Grupo 3 (n = 146): presenta la mayor temperatura media, 38,75, con edad media 61,57.</li>
+<li>Grupo 4 (n = 32): tiene la menor saturación media, 65,47. Es un conjunto pequeño y sensible a mediciones extremas, que requiere especial cautela al interpretarlo.</li>
+<li>Grupo 5 (n = 157): presenta la menor edad media, 39,97, con saturación media de 95,74.</li>
 </ul>
 <p>Son comparaciones internas de los registros incluidos. Las medias no describen exactamente a cada integrante ni permiten asignar tratamientos o pronósticos.</p>
 <details>
@@ -3179,7 +3179,7 @@ Available components:
 </details>
 </section>
 <section id="comparación-de-métodos" class="level3">
-<h3 class="anchored" data-anchor-id="comparación-de-métodos">6.3. Comparación de métodos</h3>
+<h3 class="anchored" data-anchor-id="comparación-de-métodos">Comparación de métodos</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -3282,7 +3282,7 @@ Available components:
 </table>
 </div>
 </div>
-<p>Las dos primeras componentes representan <strong>60,78 %</strong> de la variación: CP1 explica 31,70 % y CP2 29,08 %. Se conserva el escalamiento previo y no se transforma otra vez.</p>
+<p>Las dos primeras componentes representan 60,78 % de la variación: CP1 explica 31,70 % y CP2 29,08 %. Se conserva el escalamiento previo y no se transforma otra vez.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Ver código en R</summary>
@@ -3307,15 +3307,15 @@ Available components:
 </section>
 <section id="conclusiones-y-límites" class="level2">
 <h2 class="anchored" data-anchor-id="conclusiones-y-límites">8. Conclusiones y límites</h2>
-<p>Se aplicó la secuencia de agrupamiento de la clase a la base COVID del grupo 07. La revisión de indicadores de medición y valores permitió incluir 804 de los 855 registros. El escalamiento hizo comparables las cuatro variables seleccionadas.</p>
+<p>Se aplicaron métodos de agrupamiento a la base COVID del grupo 07. La revisión de indicadores de medición y valores permitió incluir 804 de los 855 registros. El escalamiento hizo comparables las cuatro variables seleccionadas.</p>
 <p>Se eligieron cinco grupos como solución exploratoria. Los perfiles se diferenciaron por edad, saturación, temperatura y presión arterial media, con un grupo pequeño de menor saturación media. La silueta media cercana a 0,23 muestra separación limitada y no permite interpretar los grupos como clases clínicas definitivas.</p>
 <p>Ward.D2 y k-means generaron particiones distintas. El gráfico PCA resumió el 60,78 % de la variación. Los resultados dependen de la selección de variables, la revisión de los datos, el número de grupos y los extremos conservados. La exclusión de registros incompletos también puede afectar la composición de los perfiles.</p>
 </section>
 <section id="fuentes" class="level2">
 <h2 class="anchored" data-anchor-id="fuentes">9. Fuentes</h2>
 <ul>
-<li>Base <strong>covid_19.csv</strong>, asignada al grupo 07. Se conserva una copia original junto al documento; solo se transforma la copia de análisis.</li>
-<li><a href="https://upsjb-edu-pe.zoom.us/rec/play/v-CoPzb0sSHrqdjueVFqVURF16IKbZqrJz1wDCmWld7MAs_u8XcJLW3jY8cf4bTRKWYwdcwQR_pt6dsu.DuseEQwIfETKoix2">Clase del sábado 21 de noviembre de 2026</a>. Indicación sobre la base de cada grupo: aproximadamente 00:41:09.</li>
+<li>Base covid_19.csv, asignada al grupo 07. Se conserva una copia original junto al documento; solo se transforma la copia de análisis.</li>
+<li><a href="https://upsjb-edu-pe.zoom.us/rec/play/v-CoPzb0sSHrqdjueVFqVURF16IKbZqrJz1wDCmWld7MAs_u8XcJLW3jY8cf4bTRKWYwdcwQR_pt6dsu.DuseEQwIfETKoix2">Clase del sábado 21 de noviembre de 2026</a>.</li>
 <li><a href="https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/13_ml_pca_kmeans.qmd">Guía de la semana 13</a>: secuencia de agrupamiento.</li>
 <li>Documentación de R: <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/scale.html">scale</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/hclust.html">hclust</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/kmeans.html">kmeans</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/cluster/html/silhouette.html">silhouette</a> y <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prcomp.html">prcomp</a>.</li>
 </ul>
@@ -3809,11 +3809,11 @@ Available components:
 <span id="cb21-31"><a href="#cb21-31" aria-hidden="true" tabindex="-1"></a>**Curso:** Sistematización y métodos estadísticos  </span>
 <span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a>**Docente:** Dr. Castro López, Segundo Vicente</span>
 <span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Pregunta y procedimiento de la clase</span></span>
+<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Pregunta y procedimiento</span></span>
 <span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-36"><a href="#cb21-36" aria-hidden="true" tabindex="-1"></a>¿Qué perfiles de edad y signos vitales se pueden reconocer en los registros de COVID-19? Se aplican agrupamiento jerárquico, k-means y una representación mediante componentes principales (PCA).</span>
 <span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-38"><a href="#cb21-38" aria-hidden="true" tabindex="-1"></a>La clase del sábado 21 de noviembre de 2026 corresponde a la PC 4.1. Alrededor de **00:41:09**, el docente indica revisar la base asignada al grupo y utilizarla si permite desarrollar el procedimiento, con interpretación de los resultados. Por eso se utiliza **covid_19.csv**, la base del grupo 07.</span>
+<span id="cb21-38"><a href="#cb21-38" aria-hidden="true" tabindex="-1"></a>Se utiliza la base covid_19.csv, asignada al grupo 07.</span>
 <span id="cb21-39"><a href="#cb21-39" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-40"><a href="#cb21-40" aria-hidden="true" tabindex="-1"></a>Se seleccionan cuatro variables numéricas: edad, saturación de oxígeno, temperatura y presión arterial media. El análisis describe similitudes en estas mediciones. No se utilizan el fallecimiento, los días de hospitalización ni las puntuaciones de severidad para construir los grupos.</span>
 <span id="cb21-41"><a href="#cb21-41" aria-hidden="true" tabindex="-1"></a></span>
@@ -3872,7 +3872,7 @@ Available components:
 <span id="cb21-98"><a href="#cb21-98" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-99"><a href="#cb21-99" aria-hidden="true" tabindex="-1"></a>La base tiene <span class="in">`r nrow(covid)`</span> registros y <span class="in">`r ncol(covid)`</span> columnas. Tener un número en una celda no garantiza que sea una medición disponible: el archivo contiene indicadores que señalan si cada signo vital fue medido. Estos indicadores se revisan antes de calcular distancias.</span>
 <span id="cb21-100"><a href="#cb21-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-101"><a href="#cb21-101" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2.1. Mediciones disponibles y valores excluidos</span></span>
+<span id="cb21-101"><a href="#cb21-101" aria-hidden="true" tabindex="-1"></a><span class="fu">### Mediciones disponibles y valores excluidos</span></span>
 <span id="cb21-102"><a href="#cb21-102" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-103"><a href="#cb21-103" aria-hidden="true" tabindex="-1"></a>Se respeta la categoría “Sí” en cada indicador de medición. Además, se consideran no utilizables las saturaciones menores o iguales a cero o superiores a 100, las temperaturas menores o iguales a cero y las presiones medias menores o iguales a cero. Son reglas básicas de revisión para este ejercicio; no sustituyen una auditoría del registro clínico.</span>
 <span id="cb21-104"><a href="#cb21-104" aria-hidden="true" tabindex="-1"></a></span>
@@ -3919,13 +3919,13 @@ Available components:
 <span id="cb21-147"><a href="#cb21-147" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Formación de la muestra analítica&quot;</span>)</span>
 <span id="cb21-148"><a href="#cb21-148" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb21-149"><a href="#cb21-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-150"><a href="#cb21-150" aria-hidden="true" tabindex="-1"></a>**Interpretación.** Hay `r sum(completos_banderas)` registros con las tres mediciones declaradas disponibles. La revisión de los valores excluye un registro adicional, cuya temperatura es −17,78. Finalmente se analizan **`r nrow(analisis)` registros**, con cuatro variables completas, y se excluyen <span class="in">`r sum(!incluidos)`</span>.</span>
+<span id="cb21-150"><a href="#cb21-150" aria-hidden="true" tabindex="-1"></a>Interpretación. Hay <span class="in">`r sum(completos_banderas)`</span> registros con las tres mediciones declaradas disponibles. La revisión de los valores excluye un registro adicional, cuya temperatura es −17,78. Finalmente se analizan <span class="in">`r nrow(analisis)`</span> registros, con cuatro variables completas, y se excluyen <span class="in">`r sum(!incluidos)`</span>.</span>
 <span id="cb21-151"><a href="#cb21-151" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-152"><a href="#cb21-152" aria-hidden="true" tabindex="-1"></a>Las exclusiones por variable se solapan, de modo que no se deben sumar como si fueran registros diferentes. Los valores no se reemplazan por ceros ni por promedios, y el CSV original se conserva. También se mantienen los extremos positivos que pasan estas reglas; la solución puede ser sensible a ellos.</span>
 <span id="cb21-153"><a href="#cb21-153" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-154"><a href="#cb21-154" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. Estandarización y distancias</span></span>
 <span id="cb21-155"><a href="#cb21-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-156"><a href="#cb21-156" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.1. Comparación de las escalas</span></span>
+<span id="cb21-156"><a href="#cb21-156" aria-hidden="true" tabindex="-1"></a><span class="fu">### Comparación de las escalas</span></span>
 <span id="cb21-157"><a href="#cb21-157" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-158"><a href="#cb21-158" aria-hidden="true" tabindex="-1"></a>La edad y los signos vitales tienen escalas diferentes. Se resta la media y se divide por la desviación estándar muestral de cada variable:</span>
 <span id="cb21-159"><a href="#cb21-159" aria-hidden="true" tabindex="-1"></a></span>
@@ -3944,9 +3944,9 @@ Available components:
 <span id="cb21-174"><a href="#cb21-174" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Los mismos registros después de estandarizar&quot;</span>)</span>
 <span id="cb21-175"><a href="#cb21-175" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb21-176"><a href="#cb21-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-177"><a href="#cb21-177" aria-hidden="true" tabindex="-1"></a>**Lectura.** Un valor estandarizado positivo está por encima de la media de los registros incluidos; uno negativo está por debajo. Los nombres de fila permiten identificar su posición en el CSV original, pero no entran como una variable del modelo.</span>
+<span id="cb21-177"><a href="#cb21-177" aria-hidden="true" tabindex="-1"></a>Lectura. Un valor estandarizado positivo está por encima de la media de los registros incluidos; uno negativo está por debajo. Los nombres de fila permiten identificar su posición en el CSV original, pero no entran como una variable del modelo.</span>
 <span id="cb21-178"><a href="#cb21-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-179"><a href="#cb21-179" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.2. Distancia euclidiana</span></span>
+<span id="cb21-179"><a href="#cb21-179" aria-hidden="true" tabindex="-1"></a><span class="fu">### Distancia euclidiana</span></span>
 <span id="cb21-180"><a href="#cb21-180" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-183"><a href="#cb21-183" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb21-184"><a href="#cb21-184" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: distancias</span></span>
@@ -3960,9 +3960,9 @@ Available components:
 <span id="cb21-192"><a href="#cb21-192" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-193"><a href="#cb21-193" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. Elección del número de grupos</span></span>
 <span id="cb21-194"><a href="#cb21-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-195"><a href="#cb21-195" aria-hidden="true" tabindex="-1"></a>Se prueban de uno a ocho grupos. La **WSS** mide la suma de cuadrados de las distancias de los registros a sus centros. La curva del codo ayuda a identificar cuándo disminuye el beneficio de añadir grupos.</span>
+<span id="cb21-195"><a href="#cb21-195" aria-hidden="true" tabindex="-1"></a>Se prueban de uno a ocho grupos. La WSS mide la suma de cuadrados de las distancias de los registros a sus centros. La curva del codo ayuda a identificar cuándo disminuye el beneficio de añadir grupos.</span>
 <span id="cb21-196"><a href="#cb21-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-197"><a href="#cb21-197" aria-hidden="true" tabindex="-1"></a>Se añade la **silueta media** para examinar la separación: valores próximos a 1 indican mayor separación y valores próximos a 0 indican solapamiento. Un valor negativo señala un registro más próximo, en promedio, a otro grupo. La silueta no se define para un solo grupo; por eso aparece NA en k = 1.</span>
+<span id="cb21-197"><a href="#cb21-197" aria-hidden="true" tabindex="-1"></a>Se añade la silueta media para examinar la separación: valores próximos a 1 indican mayor separación y valores próximos a 0 indican solapamiento. Un valor negativo señala un registro más próximo, en promedio, a otro grupo. La silueta no se define para un solo grupo; por eso aparece NA en k = 1.</span>
 <span id="cb21-198"><a href="#cb21-198" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-201"><a href="#cb21-201" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb21-202"><a href="#cb21-202" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: evaluar-grupos</span></span>
@@ -3991,13 +3991,13 @@ Available components:
 <span id="cb21-227"><a href="#cb21-227" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Número de grupos (k)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Suma de cuadrados interna (WSS)&quot;</span>)</span>
 <span id="cb21-228"><a href="#cb21-228" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb21-229"><a href="#cb21-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-230"><a href="#cb21-230" aria-hidden="true" tabindex="-1"></a>**Decisión.** Se conservan **`r k_elegido` grupos**. La WSS pasa de <span class="in">`r numero(wss[4])`</span> con cuatro grupos a <span class="in">`r numero(wss[5])`</span> con cinco, y a <span class="in">`r numero(wss[6])`</span> con seis. El beneficio adicional se reduce después de cinco grupos.</span>
+<span id="cb21-230"><a href="#cb21-230" aria-hidden="true" tabindex="-1"></a>Decisión. Se conservan <span class="in">`r k_elegido`</span> grupos. La WSS pasa de <span class="in">`r numero(wss[4])`</span> con cuatro grupos a <span class="in">`r numero(wss[5])`</span> con cinco, y a <span class="in">`r numero(wss[6])`</span> con seis. El beneficio adicional se reduce después de cinco grupos.</span>
 <span id="cb21-231"><a href="#cb21-231" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-232"><a href="#cb21-232" aria-hidden="true" tabindex="-1"></a>La silueta media con cinco grupos es <span class="in">`r numero(siluetas[5], 3)`</span>, la mayor entre las soluciones evaluadas. Sin embargo, su diferencia con otras soluciones es pequeña y la separación es limitada. Se considera una elección exploratoria, no evidencia de cinco categorías clínicas naturales.</span>
 <span id="cb21-233"><a href="#cb21-233" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-234"><a href="#cb21-234" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Agrupamiento jerárquico</span></span>
 <span id="cb21-235"><a href="#cb21-235" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-236"><a href="#cb21-236" aria-hidden="true" tabindex="-1"></a>Se utiliza **Ward.D2**, que fusiona grupos buscando minimizar el aumento de variación dentro de ellos. Se corta el árbol en el mismo número de grupos para comparar ambos métodos.</span>
+<span id="cb21-236"><a href="#cb21-236" aria-hidden="true" tabindex="-1"></a>Se utiliza Ward.D2, que fusiona grupos buscando minimizar el aumento de variación dentro de ellos. Se corta el árbol en el mismo número de grupos para comparar ambos métodos.</span>
 <span id="cb21-237"><a href="#cb21-237" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-240"><a href="#cb21-240" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb21-241"><a href="#cb21-241" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: dendrograma</span></span>
@@ -4011,7 +4011,7 @@ Available components:
 <span id="cb21-249"><a href="#cb21-249" aria-hidden="true" tabindex="-1"></a><span class="fu">rect.hclust</span>(arbol, <span class="at">k =</span> k_elegido, <span class="at">border =</span> <span class="st">&quot;#246D9A&quot;</span>)</span>
 <span id="cb21-250"><a href="#cb21-250" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb21-251"><a href="#cb21-251" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-252"><a href="#cb21-252" aria-hidden="true" tabindex="-1"></a>**Cómo se lee.** Cada extremo inferior representa un registro. Las ramas indican las uniones sucesivas; las uniones altas representan fusiones de mayor costo según Ward. Los rectángulos muestran el corte elegido. El eje horizontal es el orden del árbol, no un tiempo de seguimiento.</span>
+<span id="cb21-252"><a href="#cb21-252" aria-hidden="true" tabindex="-1"></a>Cómo se lee. Cada extremo inferior representa un registro. Las ramas indican las uniones sucesivas; las uniones altas representan fusiones de mayor costo según Ward. Los rectángulos muestran el corte elegido. El eje horizontal es el orden del árbol, no un tiempo de seguimiento.</span>
 <span id="cb21-253"><a href="#cb21-253" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-256"><a href="#cb21-256" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb21-257"><a href="#cb21-257" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tamanos-ward</span></span>
@@ -4042,7 +4042,7 @@ Available components:
 <span id="cb21-284"><a href="#cb21-284" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-285"><a href="#cb21-285" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. K-means y descripción de perfiles</span></span>
 <span id="cb21-286"><a href="#cb21-286" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-287"><a href="#cb21-287" aria-hidden="true" tabindex="-1"></a><span class="fu">### 6.1. Ajuste y tamaños</span></span>
+<span id="cb21-287"><a href="#cb21-287" aria-hidden="true" tabindex="-1"></a><span class="fu">### Ajuste y tamaños</span></span>
 <span id="cb21-288"><a href="#cb21-288" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-289"><a href="#cb21-289" aria-hidden="true" tabindex="-1"></a>Se usa la semilla 123 para reproducir la inicialización. Con <span class="in">`nstart = 25`</span> se prueban 25 conjuntos iniciales de centros y se conserva la solución con menor WSS. <span class="in">`iter.max = 100`</span> da margen para que el algoritmo converja.</span>
 <span id="cb21-290"><a href="#cb21-290" aria-hidden="true" tabindex="-1"></a></span>
@@ -4062,11 +4062,11 @@ Available components:
 <span id="cb21-306"><a href="#cb21-306" aria-hidden="true" tabindex="-1"></a>      <span class="at">caption =</span> <span class="st">&quot;Tamaño y dispersión interna de los grupos de k-means&quot;</span>)</span>
 <span id="cb21-307"><a href="#cb21-307" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb21-308"><a href="#cb21-308" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-309"><a href="#cb21-309" aria-hidden="true" tabindex="-1"></a>**Interpretación.** Los grupos contienen <span class="in">`r paste(km_res$size, collapse = &quot;, &quot;)`</span> registros. La WSS total es <span class="in">`r numero(km_res$tot.withinss)`</span> y la proporción de suma de cuadrados entre grupos respecto a la total es <span class="in">`r porcentaje(km_res$betweenss / km_res$totss)`</span>. Esta proporción describe dispersión; no es una exactitud predictiva.</span>
+<span id="cb21-309"><a href="#cb21-309" aria-hidden="true" tabindex="-1"></a>Interpretación. Los grupos contienen <span class="in">`r paste(km_res$size, collapse = &quot;, &quot;)`</span> registros. La WSS total es <span class="in">`r numero(km_res$tot.withinss)`</span> y la proporción de suma de cuadrados entre grupos respecto a la total es <span class="in">`r porcentaje(km_res$betweenss / km_res$totss)`</span>. Esta proporción describe dispersión; no es una exactitud predictiva.</span>
 <span id="cb21-310"><a href="#cb21-310" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-311"><a href="#cb21-311" aria-hidden="true" tabindex="-1"></a>Hay <span class="in">`r sum(sil[, &quot;sil_width&quot;] &lt; 0)`</span> registros con silueta negativa. Su presencia indica que la separación no es perfecta y que existen asignaciones próximas a otros grupos.</span>
 <span id="cb21-312"><a href="#cb21-312" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-313"><a href="#cb21-313" aria-hidden="true" tabindex="-1"></a><span class="fu">### 6.2. Centros estandarizados y medias originales</span></span>
+<span id="cb21-313"><a href="#cb21-313" aria-hidden="true" tabindex="-1"></a><span class="fu">### Centros estandarizados y medias originales</span></span>
 <span id="cb21-314"><a href="#cb21-314" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-317"><a href="#cb21-317" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb21-318"><a href="#cb21-318" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: perfiles</span></span>
@@ -4080,11 +4080,11 @@ Available components:
 <span id="cb21-326"><a href="#cb21-326" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-327"><a href="#cb21-327" aria-hidden="true" tabindex="-1"></a>En el primer cuadro, un centro positivo está por encima de la media general del análisis y uno negativo está por debajo. El segundo cuadro permite volver a los valores registrados. PAM significa presión arterial media.</span>
 <span id="cb21-328"><a href="#cb21-328" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-329"><a href="#cb21-329" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Grupo 1 (n = `r km_res$size[1]`):** edad media <span class="in">`r numero(medias$Edad[1])`</span> y PAM media <span class="in">`r numero(medias$Presión_arterial_media[1])`</span>. Destaca por mayor edad y una presión media más baja que los grupos 2, 3 y 5.</span>
-<span id="cb21-330"><a href="#cb21-330" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Grupo 2 (n = `r km_res$size[2]`):** edad media <span class="in">`r numero(medias$Edad[2])`</span>, saturación <span class="in">`r numero(medias$Saturación_O2[2])`</span> y PAM <span class="in">`r numero(medias$Presión_arterial_media[2])`</span>. Es el grupo más numeroso y tiene la mayor PAM media.</span>
-<span id="cb21-331"><a href="#cb21-331" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Grupo 3 (n = `r km_res$size[3]`):** presenta la mayor temperatura media, <span class="in">`r numero(medias$Temperatura[3])`</span>, con edad media <span class="in">`r numero(medias$Edad[3])`</span>.</span>
-<span id="cb21-332"><a href="#cb21-332" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Grupo 4 (n = `r km_res$size[4]`):** tiene la menor saturación media, <span class="in">`r numero(medias$Saturación_O2[4])`</span>. Es un conjunto pequeño y sensible a mediciones extremas, que requiere especial cautela al interpretarlo.</span>
-<span id="cb21-333"><a href="#cb21-333" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Grupo 5 (n = `r km_res$size[5]`):** presenta la menor edad media, <span class="in">`r numero(medias$Edad[5])`</span>, con saturación media de <span class="in">`r numero(medias$Saturación_O2[5])`</span>.</span>
+<span id="cb21-329"><a href="#cb21-329" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Grupo 1 (n = <span class="in">`r km_res$size[1]`</span>): edad media <span class="in">`r numero(medias$Edad[1])`</span> y PAM media <span class="in">`r numero(medias$Presión_arterial_media[1])`</span>. Destaca por mayor edad y una presión media más baja que los grupos 2, 3 y 5.</span>
+<span id="cb21-330"><a href="#cb21-330" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Grupo 2 (n = <span class="in">`r km_res$size[2]`</span>): edad media <span class="in">`r numero(medias$Edad[2])`</span>, saturación <span class="in">`r numero(medias$Saturación_O2[2])`</span> y PAM <span class="in">`r numero(medias$Presión_arterial_media[2])`</span>. Es el grupo más numeroso y tiene la mayor PAM media.</span>
+<span id="cb21-331"><a href="#cb21-331" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Grupo 3 (n = <span class="in">`r km_res$size[3]`</span>): presenta la mayor temperatura media, <span class="in">`r numero(medias$Temperatura[3])`</span>, con edad media <span class="in">`r numero(medias$Edad[3])`</span>.</span>
+<span id="cb21-332"><a href="#cb21-332" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Grupo 4 (n = <span class="in">`r km_res$size[4]`</span>): tiene la menor saturación media, <span class="in">`r numero(medias$Saturación_O2[4])`</span>. Es un conjunto pequeño y sensible a mediciones extremas, que requiere especial cautela al interpretarlo.</span>
+<span id="cb21-333"><a href="#cb21-333" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Grupo 5 (n = <span class="in">`r km_res$size[5]`</span>): presenta la menor edad media, <span class="in">`r numero(medias$Edad[5])`</span>, con saturación media de <span class="in">`r numero(medias$Saturación_O2[5])`</span>.</span>
 <span id="cb21-334"><a href="#cb21-334" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-335"><a href="#cb21-335" aria-hidden="true" tabindex="-1"></a>Son comparaciones internas de los registros incluidos. Las medias no describen exactamente a cada integrante ni permiten asignar tratamientos o pronósticos.</span>
 <span id="cb21-336"><a href="#cb21-336" aria-hidden="true" tabindex="-1"></a></span>
@@ -4098,7 +4098,7 @@ Available components:
 <span id="cb21-346"><a href="#cb21-346" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-347"><a href="#cb21-347" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
 <span id="cb21-348"><a href="#cb21-348" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-349"><a href="#cb21-349" aria-hidden="true" tabindex="-1"></a><span class="fu">### 6.3. Comparación de métodos</span></span>
+<span id="cb21-349"><a href="#cb21-349" aria-hidden="true" tabindex="-1"></a><span class="fu">### Comparación de métodos</span></span>
 <span id="cb21-350"><a href="#cb21-350" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-353"><a href="#cb21-353" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb21-354"><a href="#cb21-354" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: comparacion</span></span>
@@ -4124,7 +4124,7 @@ Available components:
 <span id="cb21-376"><a href="#cb21-376" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(tabla_pca, <span class="at">caption =</span> <span class="st">&quot;Variación representada en el plano de componentes&quot;</span>)</span>
 <span id="cb21-377"><a href="#cb21-377" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb21-378"><a href="#cb21-378" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-379"><a href="#cb21-379" aria-hidden="true" tabindex="-1"></a>Las dos primeras componentes representan **`r porcentaje(sum(varianza_pca[1:2]))`** de la variación: CP1 explica <span class="in">`r porcentaje(varianza_pca[1])`</span> y CP2 <span class="in">`r porcentaje(varianza_pca[2])`</span>. Se conserva el escalamiento previo y no se transforma otra vez.</span>
+<span id="cb21-379"><a href="#cb21-379" aria-hidden="true" tabindex="-1"></a>Las dos primeras componentes representan <span class="in">`r porcentaje(sum(varianza_pca[1:2]))`</span> de la variación: CP1 explica <span class="in">`r porcentaje(varianza_pca[1])`</span> y CP2 <span class="in">`r porcentaje(varianza_pca[2])`</span>. Se conserva el escalamiento previo y no se transforma otra vez.</span>
 <span id="cb21-380"><a href="#cb21-380" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-383"><a href="#cb21-383" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb21-384"><a href="#cb21-384" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: grafico-pca</span></span>
@@ -4142,7 +4142,7 @@ Available components:
 <span id="cb21-396"><a href="#cb21-396" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-397"><a href="#cb21-397" aria-hidden="true" tabindex="-1"></a><span class="fu">## 8. Conclusiones y límites</span></span>
 <span id="cb21-398"><a href="#cb21-398" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-399"><a href="#cb21-399" aria-hidden="true" tabindex="-1"></a>Se aplicó la secuencia de agrupamiento de la clase a la base COVID del grupo 07. La revisión de indicadores de medición y valores permitió incluir 804 de los 855 registros. El escalamiento hizo comparables las cuatro variables seleccionadas.</span>
+<span id="cb21-399"><a href="#cb21-399" aria-hidden="true" tabindex="-1"></a>Se aplicaron métodos de agrupamiento a la base COVID del grupo 07. La revisión de indicadores de medición y valores permitió incluir 804 de los 855 registros. El escalamiento hizo comparables las cuatro variables seleccionadas.</span>
 <span id="cb21-400"><a href="#cb21-400" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-401"><a href="#cb21-401" aria-hidden="true" tabindex="-1"></a>Se eligieron cinco grupos como solución exploratoria. Los perfiles se diferenciaron por edad, saturación, temperatura y presión arterial media, con un grupo pequeño de menor saturación media. La silueta media cercana a 0,23 muestra separación limitada y no permite interpretar los grupos como clases clínicas definitivas.</span>
 <span id="cb21-402"><a href="#cb21-402" aria-hidden="true" tabindex="-1"></a></span>
@@ -4150,8 +4150,8 @@ Available components:
 <span id="cb21-404"><a href="#cb21-404" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-405"><a href="#cb21-405" aria-hidden="true" tabindex="-1"></a><span class="fu">## 9. Fuentes</span></span>
 <span id="cb21-406"><a href="#cb21-406" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-407"><a href="#cb21-407" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Base **covid_19.csv**, asignada al grupo 07. Se conserva una copia original junto al documento; solo se transforma la copia de análisis.</span>
-<span id="cb21-408"><a href="#cb21-408" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Clase del sábado 21 de noviembre de 2026</span><span class="co">](https://upsjb-edu-pe.zoom.us/rec/play/v-CoPzb0sSHrqdjueVFqVURF16IKbZqrJz1wDCmWld7MAs_u8XcJLW3jY8cf4bTRKWYwdcwQR_pt6dsu.DuseEQwIfETKoix2)</span>. Indicación sobre la base de cada grupo: aproximadamente 00<span class="sc">:41:</span>09.</span>
+<span id="cb21-407"><a href="#cb21-407" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Base covid_19.csv, asignada al grupo 07. Se conserva una copia original junto al documento; solo se transforma la copia de análisis.</span>
+<span id="cb21-408"><a href="#cb21-408" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Clase del sábado 21 de noviembre de 2026</span><span class="co">](https://upsjb-edu-pe.zoom.us/rec/play/v-CoPzb0sSHrqdjueVFqVURF16IKbZqrJz1wDCmWld7MAs_u8XcJLW3jY8cf4bTRKWYwdcwQR_pt6dsu.DuseEQwIfETKoix2)</span>.</span>
 <span id="cb21-409"><a href="#cb21-409" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Guía de la semana 13</span><span class="co">](https://github.com/KJPaez1/Basic_Stat_Methods/blob/main/scripts/13_ml_pca_kmeans.qmd)</span>: secuencia de agrupamiento.</span>
 <span id="cb21-410"><a href="#cb21-410" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Documentación de R: <span class="co">[</span><span class="ot">scale</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/base/html/scale.html)</span>, <span class="co">[</span><span class="ot">hclust</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/hclust.html)</span>, <span class="co">[</span><span class="ot">kmeans</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/kmeans.html)</span>, <span class="co">[</span><span class="ot">silhouette</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/cluster/html/silhouette.html)</span> y <span class="co">[</span><span class="ot">prcomp</span><span class="co">](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prcomp.html)</span>.</span>
 </code></pre></div><button title="Copiar al portapapeles" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
