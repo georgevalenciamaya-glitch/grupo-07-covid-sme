@@ -9,7 +9,7 @@ author:
   - "Valencia Amaya, George Luigui"
 ---
 
-**Curso:** SISTEMATIZACIÓN Y MÉTODOS ESTADÍSTICOS  
+**Curso:** SISTEMATIZACIÓN Y MÉTODOS ESTADÍSTICOS\
 **Docente:** Dr. Castro López, Segundo Vicente
 
 ## 1. Objetivo y alcance
@@ -195,7 +195,7 @@ Se plantea la imputación bajo una hipótesis MAR, condicionada a las variables 
 
 ### Métodos y escalas
 
-Se usa PMM para los tres signos vitales: toma valores de donantes observados con predicciones cercanas. Edad y fallecimiento permanecen sin cambios, pero aportan información para imputar. Las banderas sirven para reconocer la disponibilidad; no se incorporan como sustitutos de los signos. [Documentación de PMM](https://amices.org/mice/reference/mice.impute.pmm.html).
+Se usa PMM para los tres signos vitales: toma valores de donantes observados con predicciones cercanas. Edad y fallecimiento permanecen sin cambios, pero aportan información para imputar. Las banderas sirven para reconocer la disponibilidad; no se incorporan como sustitutos de los signos.
 
 ```{r}
 #| label: metodos
@@ -214,7 +214,7 @@ Dividir entre 10 o entre 5 cambia la unidad de interpretación, no la medición 
 
 ### Ejecución y comprobaciones
 
-Se emplean 20 imputaciones, 20 iteraciones y semilla 3, siguiendo la configuración de la guía de clase. Las imputaciones son versiones alternativas de los mismos registros, no pacientes adicionales. La matriz de predictores tiene la diagonal en cero para que una variable no se utilice como predictor de sí misma. [Documentación de MICE](https://amices.org/mice/reference/mice.html).
+Se emplean 20 imputaciones, 20 iteraciones y semilla 3, siguiendo la configuración de la guía de clase. Las imputaciones son versiones alternativas de los mismos registros, no pacientes adicionales. La matriz de predictores tiene la diagonal en cero para que una variable no se utilice como predictor de sí misma.
 
 ```{r}
 #| label: ejecutar-imputacion
@@ -360,7 +360,7 @@ kable(tabla_modelo, row.names = FALSE,
       caption = "Resultados combinados de las 20 regresiones logísticas")
 ```
 
-`with()` ajusta los modelos y `pool()` combina sus coeficientes e incertidumbre con las reglas de Rubin. La combinación se realiza en la escala logística y después se exponencia para obtener OR. No se promedian directamente las OR ni se apilan las veinte versiones como pacientes independientes. [Documentación de pool](https://amices.org/mice/reference/pool.html).
+`with()` ajusta los modelos y `pool()` combina sus coeficientes e incertidumbre con las reglas de Rubin. La combinación se realiza en la escala logística y después se exponencia para obtener OR. No se promedian directamente las OR ni se apilan las veinte versiones como pacientes independientes.
 
 ### Interpretación de las asociaciones
 
@@ -433,11 +433,11 @@ La revisión utiliza `r nrow(datos_sens)` registros y registra `r eventos_sens` 
 
 ## 8. Conclusiones
 
-1. Aunque el CSV no contiene NA literales, la revisión de las banderas y de los valores identifica `r sum(is.na(datos))` mediciones no disponibles en `r sum(!completos)` registros. Se representaron como NA únicamente en la copia de trabajo.
-2. MICE generó 20 conjuntos de `r nrow(datos)` registros, con PMM para saturación, temperatura y presión media. Edad y fallecimiento estaban completos y no se imputaron. Se conservaron los valores disponibles.
-3. Los patrones, las trazas y las distribuciones permiten explorar las imputaciones. Los valores completados están dentro de los rangos de donantes, pero esto no demuestra recuperación de las mediciones reales.
-4. La regresión combinada encontró asociaciones de mayor edad, menor saturación y menor presión media con mayores odds de fallecimiento registrado. Para temperatura no hubo evidencia suficiente al nivel 0,05. Las asociaciones no son causales ni tienen interpretación automática como riesgo a un plazo específico.
-5. Las comparaciones con casos completos y sin los `r sum(sin_signos)` registros carentes de signos mantuvieron las conclusiones principales. Persisten la incertidumbre sobre MAR, la calidad de mediciones extremas, la selección de variables y la forma lineal de sus asociaciones con el logit.
+1.  Aunque el CSV no contiene NA literales, la revisión de las banderas y de los valores identifica `r sum(is.na(datos))` mediciones no disponibles en `r sum(!completos)` registros. Se representaron como NA únicamente en la copia de trabajo.
+2.  MICE generó 20 conjuntos de `r nrow(datos)` registros, con PMM para saturación, temperatura y presión media. Edad y fallecimiento estaban completos y no se imputaron. Se conservaron los valores disponibles.
+3.  Los patrones, las trazas y las distribuciones permiten explorar las imputaciones. Los valores completados están dentro de los rangos de donantes, pero esto no demuestra recuperación de las mediciones reales.
+4.  La regresión combinada encontró asociaciones de mayor edad, menor saturación y menor presión media con mayores odds de fallecimiento registrado. Para temperatura no hubo evidencia suficiente al nivel 0,05. Las asociaciones no son causales ni tienen interpretación automática como riesgo a un plazo específico.
+5.  Las comparaciones con casos completos y sin los `r sum(sin_signos)` registros carentes de signos mantuvieron las conclusiones principales. Persisten la incertidumbre sobre MAR, la calidad de mediciones extremas, la selección de variables y la forma lineal de sus asociaciones con el logit.
 
 ## 9. Fuentes
 
