@@ -7,25 +7,6 @@ author:
   - "Mantari Sancho, Anjhely Celeste"
   - "Pachas Cabanaconza, Adriana Carolina"
   - "Valencia Amaya, George Luigui"
-lang: es
-format:
-  html:
-    theme: default
-    mainfont: Arial
-    toc: true
-    toc-depth: 2
-    embed-resources: true
-    html-math-method: mathml
-    code-fold: true
-    code-summary: "Ver código en R"
-    code-tools: true
-    fig-width: 8
-    fig-height: 5.2
-execute:
-  echo: true
-  warning: true
-  message: false
-  error: false
 ---
 
 **Curso:** Sistematización y métodos estadísticos  
