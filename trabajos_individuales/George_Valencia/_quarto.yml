@@ -3,18 +3,3 @@ project:
   execute-dir: project
   render:
     - Trabajo_individual_George_COVID.qmd
-lang: es
-format:
-  html:
-    toc: true
-    toc-title: Contenido
-    embed-resources: true
-    mainfont: Arial
-    code-fold: false
-    fig-width: 8
-    fig-height: 4.8
-execute:
-  echo: true
-  warning: true
-  message: false
-  error: false
