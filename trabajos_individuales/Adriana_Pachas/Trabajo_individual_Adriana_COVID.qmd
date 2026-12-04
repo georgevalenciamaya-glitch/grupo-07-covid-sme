@@ -1,0 +1,161 @@
+---
+title: "Trabajo individual: edad y saturación de oxígeno en pacientes con COVID-19"
+author: "Adriana Carolina Pachas Cabanaconza"
+date: "2026-12-04"
+lang: es
+format:
+  html:
+    toc: true
+    toc-title: "Contenido"
+    number-sections: true
+    code-fold: show
+    self-contained: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## 1. Pregunta de investigación
+
+**¿Existe una relación estadísticamente significativa entre la edad y la saturación de oxígeno registrada en los pacientes con COVID-19?**
+
+La pregunta se responde con los registros disponibles en `covid_19.csv`. El análisis es observacional y académico: no demuestra causalidad ni reemplaza una evaluación clínica.
+
+## 2. Objetivo e hipótesis
+
+El objetivo es describir la edad y la saturación de oxígeno, visualizar su relación y estimar una tendencia lineal sencilla.
+
+- **H₀:** no existe asociación entre edad y saturación de oxígeno en la muestra.
+- **H₁:** existe asociación entre edad y saturación de oxígeno en la muestra.
+- Nivel de significación: α = 0.05.
+
+## 3. Preparación de los datos
+
+La base original se conserva sin cambios. La columna `Edad` se utiliza como edad numérica y se busca la columna de saturación cuyo nombre termina en `O2`. Los valores de saturación iguales a cero se consideran registros no disponibles, porque no representan una medición fisiológica interpretable; se excluyen solo del análisis analítico y se informa cuántos son.
+
+```{r}
+library(ggplot2)
+library(knitr)
+
+datos <- read.csv(
+  "covid_19.csv",
+  check.names = TRUE,
+  na.strings = c("", "NA")
+)
+
+col_sat <- grep("^Satur.*O2$", names(datos), value = TRUE)
+if (length(col_sat) != 1) col_sat <- names(datos)[30]
+
+analisis <- data.frame(
+  edad = as.numeric(datos[["Edad"]]),
+  saturacion = as.numeric(datos[[col_sat]])
+)
+
+analisis$grupo_edad <- ifelse(analisis$edad < 65, "Menor de 65 años", "65 años o más")
+analisis$grupo_edad <- factor(analisis$grupo_edad,
+                             levels = c("Menor de 65 años", "65 años o más"))
+
+n_original <- nrow(analisis)
+n_ceros <- sum(analisis$saturacion == 0, na.rm = TRUE)
+analisis <- subset(analisis, complete.cases(analisis) & saturacion > 0)
+
+cat("Registros originales:", n_original,
+    " | Valores de saturación igual a cero:", n_ceros,
+    " | Registros analizados:", nrow(analisis))
+```
+
+## 4. Descripción de las variables
+
+```{r}
+resumen <- data.frame(
+  Variable = c("Edad (años)", "Saturación de O2 (%)"),
+  n = c(sum(!is.na(datos[["Edad"]])), sum(!is.na(datos[[col_sat]]))),
+  Media = c(mean(datos[["Edad"]], na.rm = TRUE), mean(datos[[col_sat]], na.rm = TRUE)),
+  DE = c(sd(datos[["Edad"]], na.rm = TRUE), sd(datos[[col_sat]], na.rm = TRUE)),
+  Mínimo = c(min(datos[["Edad"]], na.rm = TRUE), min(datos[[col_sat]], na.rm = TRUE)),
+  Mediana = c(median(datos[["Edad"]], na.rm = TRUE), median(datos[[col_sat]], na.rm = TRUE)),
+  Máximo = c(max(datos[["Edad"]], na.rm = TRUE), max(datos[[col_sat]], na.rm = TRUE))
+)
+resumen[, 3:7] <- lapply(resumen[, 3:7], function(x) round(x, 2))
+kable(resumen, caption = "Resumen descriptivo de las variables originales")
+```
+
+La base contiene 855 registros. La edad tiene media aproximada de 62.98 años y la saturación registrada tiene mediana de 95%. Se identificaron 32 valores de saturación igual a cero; por eso la relación se estima con los 823 registros con mediciones positivas y edad disponible.
+
+## 5. Gráficos exploratorios
+
+```{r fig-edad, fig-cap="Distribución de la edad", fig-width=7, fig-height=4}
+ggplot(analisis, aes(x = edad)) +
+  geom_histogram(binwidth = 5, fill = "#2C7FB8", color = "white") +
+  labs(x = "Edad (años)", y = "Frecuencia") +
+  theme_minimal()
+```
+
+```{r fig-sat, fig-cap="Distribución de la saturación de oxígeno", fig-width=7, fig-height=4}
+ggplot(analisis, aes(x = saturacion)) +
+  geom_histogram(binwidth = 2, fill = "#41AB5D", color = "white") +
+  labs(x = "Saturación de O2 (%)", y = "Frecuencia") +
+  theme_minimal()
+```
+
+```{r fig-dispersion, fig-cap="Relación entre edad y saturación de oxígeno", fig-width=7, fig-height=4}
+ggplot(analisis, aes(x = edad, y = saturacion)) +
+  geom_point(alpha = 0.45, color = "#225EA8") +
+  geom_smooth(method = "lm", se = TRUE, color = "#CB181D") +
+  labs(x = "Edad (años)", y = "Saturación de O2 (%)") +
+  theme_minimal()
+```
+
+```{r fig-box, fig-cap="Saturación por grupo de edad", fig-width=7, fig-height=4}
+ggplot(analisis, aes(x = grupo_edad, y = saturacion, fill = grupo_edad)) +
+  geom_boxplot(alpha = 0.8, show.legend = FALSE) +
+  labs(x = NULL, y = "Saturación de O2 (%)") +
+  theme_minimal()
+```
+
+El diagrama de dispersión no muestra una relación fuerte. El boxplot permite comparar visualmente la saturación entre menores de 65 años y pacientes de 65 años o más.
+
+## 6. Correlación de Spearman
+
+Spearman se utiliza porque la saturación presenta valores concentrados y posibles asimetrías; mide la asociación monotónica sin exigir normalidad estricta.
+
+```{r}
+cor_spearman <- cor.test(analisis$edad, analisis$saturacion,
+                         method = "spearman", exact = FALSE)
+tabla_cor <- data.frame(
+  Método = "Spearman",
+  rho = round(unname(cor_spearman$estimate), 3),
+  p_valor = round(cor_spearman$p.value, 4)
+)
+kable(tabla_cor, caption = "Correlación entre edad y saturación")
+```
+
+La correlación estimada es aproximadamente ρ = -0.084. Es una asociación negativa muy débil. Como el valor p es cercano a 0.02 en esta muestra, se reporta la evidencia estadística con cautela: el tamaño de la asociación es pequeño y no implica un efecto clínico relevante por sí mismo.
+
+## 7. Regresión lineal simple
+
+```{r}
+modelo <- lm(saturacion ~ edad, data = analisis)
+coeficientes <- data.frame(
+  Término = rownames(summary(modelo)$coefficients),
+  Estimación = round(summary(modelo)$coefficients[, 1], 4),
+  Error_estándar = round(summary(modelo)$coefficients[, 2], 4),
+  p_valor = round(summary(modelo)$coefficients[, 4], 4)
+)
+rownames(coeficientes) <- NULL
+kable(coeficientes, caption = "Modelo lineal de saturación en función de edad")
+```
+
+El coeficiente de edad es aproximadamente -0.031 puntos porcentuales por cada año adicional (p ≈ 0.045). El R² es cercano a 0.005, por lo que la edad explica una proporción mínima de la variabilidad observada. La significación estadística debe distinguirse de la importancia práctica: el efecto estimado es muy pequeño.
+
+## 8. Conclusiones y limitaciones
+
+1. En la muestra analizada, la edad y la saturación muestran una relación negativa muy débil.
+2. El modelo lineal estima una disminución promedio pequeña de la saturación por año de edad, pero su capacidad explicativa es mínima.
+3. Se excluyeron 32 ceros de saturación por ser valores no interpretables como mediciones fisiológicas; esta decisión se dejó documentada y no modificó la base original.
+4. La base es observacional y puede contener registros faltantes, sesgos de selección y variables no consideradas. Por ello, los resultados no deben interpretarse como causalidad ni como diagnóstico médico.
+
+## 9. Reproducibilidad
+
+El análisis se reproduce abriendo `Individual_Adriana_COVID.Rproj` en RStudio y ejecutando **Render** sobre este QMD. La base `covid_19.csv` es la proporcionada por el grupo y se conserva sin modificaciones.

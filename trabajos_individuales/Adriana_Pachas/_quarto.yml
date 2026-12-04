@@ -1,0 +1,8 @@
+project:
+  type: default
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: show
+lang: es

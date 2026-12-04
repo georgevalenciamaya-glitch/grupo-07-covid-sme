@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trabajo individual de Adriana - COVID-19</title>
+  <style>
+    body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:1050px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#17202a}
+    h1,h2{color:#124e78} table{border-collapse:collapse;width:100%;margin:1rem 0} th,td{border:1px solid #ccd6dd;padding:.55rem;text-align:left} th{background:#eaf3f8}
+    figure{margin:1.5rem 0} figure img{max-width:100%;height:auto;border:1px solid #d7e1e8} figcaption{font-weight:600;margin:.4rem 0}
+    .note{background:#f4f8fa;padding:1rem;border-left:4px solid #2c7fb8}
+  </style>
+</head>
+<body>
+<h1>Trabajo individual: edad y saturación de oxígeno en pacientes con COVID-19</h1>
+<p><strong>Alumna:</strong> Adriana Carolina Pachas Cabanaconza<br>
+<strong>Curso:</strong> Sistematización y métodos estadísticos<br>
+<strong>Docente:</strong> Dr. Castro López, Segundo Vicente</p>
+
+<h2>1. Pregunta de investigación</h2>
+<p><strong>¿Existe una relación estadísticamente significativa entre la edad y la saturación de oxígeno registrada en los pacientes con COVID-19?</strong></p>
+
+<h2>2. Objetivo e hipótesis</h2>
+<p>Describir la edad y la saturación de oxígeno, visualizar su relación y estimar una tendencia lineal sencilla.</p>
+<ul><li><strong>H₀:</strong> no existe asociación entre edad y saturación.</li><li><strong>H₁:</strong> existe asociación entre edad y saturación.</li></ul>
+
+<h2>3. Preparación y calidad de los datos</h2>
+<p>La base contiene <strong>855 registros</strong>. Se identificaron <strong>32 valores de saturación iguales a cero</strong>; se consideran no disponibles para el análisis y la base original permanece intacta. El análisis utiliza <strong>823 registros</strong> con edad y saturación positiva.</p>
+
+<h2>4. Descripción de las variables</h2>
+<table><tr><th>Variable</th><th>n original</th><th>Media</th><th>DE</th><th>Mediana</th><th>Mínimo</th><th>Máximo</th></tr>
+<tr><td>Edad (años)</td><td>855</td><td>62.98</td><td>16.88</td><td>64</td><td>18</td><td>99</td></tr>
+<tr><td>Saturación O₂ (%)</td><td>855</td><td>89.69</td><td>19.19</td><td>95</td><td>0</td><td>100</td></tr></table>
+
+<h2>5. Gráficos exploratorios</h2>
+<figure><figcaption>Distribución de la edad</figcaption><img src="grafico_edad.png" alt="Histograma de edad"></figure>
+<figure><figcaption>Distribución de la saturación de oxígeno</figcaption><img src="grafico_saturacion.png" alt="Histograma de saturación"></figure>
+<figure><figcaption>Relación entre edad y saturación, con tendencia lineal</figcaption><img src="grafico_dispersion.png" alt="Dispersión edad y saturación"></figure>
+<figure><figcaption>Saturación por grupo de edad</figcaption><img src="grafico_boxplot.png" alt="Boxplot por grupo de edad"></figure>
+
+<h2>6. Correlación de Spearman</h2>
+<table><tr><th>n analizado</th><th>ρ de Spearman</th><th>p-valor</th></tr><tr><td>823</td><td>-0.084</td><td>0.0154</td></tr></table>
+<p>La asociación es negativa y muy débil. El valor p sugiere evidencia estadística en esta muestra, pero el tamaño de la asociación es pequeño y no implica importancia clínica ni causalidad.</p>
+
+<h2>7. Regresión lineal simple</h2>
+<table><tr><th>Término</th><th>Estimación</th><th>Error estándar</th><th>p-valor</th></tr>
+<tr><td>Intercepto</td><td>95.1614</td><td>1.0248</td><td>&lt;0.001</td></tr>
+<tr><td>Edad</td><td>-0.0314</td><td>0.0157</td><td>0.0451</td></table>
+<p>El modelo estima una disminución promedio de aproximadamente 0.031 puntos porcentuales de saturación por cada año adicional. El R² es 0.0049: la edad explica menos del 1% de la variabilidad observada.</p>
+
+<h2>8. Conclusiones y limitaciones</h2>
+<ol><li>La relación observada entre edad y saturación es negativa, pero muy débil.</li><li>La capacidad explicativa del modelo es mínima.</li><li>Los ceros de saturación se documentaron como valores no disponibles sin modificar la base original.</li><li>El estudio es observacional, académico y no constituye un diagnóstico médico.</li></ol>
+
+<div class="note">Para reproducir el informe, abre <code>Individual_Adriana_COVID.Rproj</code> en RStudio, ejecuta <code>00_instalar_paquetes.R</code> si es necesario y pulsa <strong>Render</strong> en el archivo QMD.</div>
+</body>
+</html>
