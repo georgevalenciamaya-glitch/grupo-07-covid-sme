@@ -2,18 +2,6 @@
 title: "Trabajo individual: edad y saturación de oxígeno en pacientes con COVID-19"
 author: "Adriana Carolina Pachas Cabanaconza"
 date: "2026-12-04"
-lang: es
-format:
-  html:
-    toc: true
-    toc-title: "Contenido"
-    number-sections: true
-    code-fold: show
-    self-contained: true
-execute:
-  echo: true
-  warning: false
-  message: false
 ---
 
 ## 1. Pregunta de investigación
