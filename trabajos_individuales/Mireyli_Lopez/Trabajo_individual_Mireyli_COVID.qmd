@@ -1,0 +1,190 @@
+---
+title: "Trabajo individual: presión arterial media y fallecimiento en COVID-19"
+subtitle: "Sistematización y Métodos Estadísticos · Grupo 07"
+author: "Lopez Atencia, Mireyli Nicol"
+format:
+  html:
+    toc: true
+    embed-resources: true
+---
+
+**Curso:** SISTEMATIZACIÓN Y MÉTODOS ESTADÍSTICOS\
+**Docente:** Dr. Castro López, Segundo Vicente
+
+## 1. Pregunta y objetivo
+
+**Pregunta:** ¿la presión arterial media difiere entre los pacientes con COVID-19 que fallecieron y los que no?
+
+**Objetivo:** describir la presión arterial media según el fallecimiento registrado y comparar ambos grupos con pruebas estadísticas, tanto con la presión como variable numérica como con una presión baja (menor de 70) como variable categórica.
+
+**Hipótesis nula:** la presión arterial media es igual en ambos grupos. Nivel de significación: 0,05.
+
+El análisis es exploratorio y descriptivo: no demuestra causalidad ni valida una herramienta clínica.
+
+## 2. Importación y revisión de la base
+
+```{r}
+#| label: preparacion
+paquetes <- c("ggplot2", "knitr")
+faltan <- paquetes[!vapply(paquetes, requireNamespace, logical(1), quietly = TRUE)]
+if (length(faltan)) {
+  stop(paste0("Instala los paquetes faltantes: install.packages(c(",
+              paste(sprintf('"%s"', faltan), collapse = ", "), "))"))
+}
+library(ggplot2)
+library(knitr)
+numero <- function(x, digitos = 2) formatC(x, format = "f", digits = digitos,
+                                         decimal.mark = ",")
+valor_p <- function(x) ifelse(x < 0.001, "<0,001", numero(x, 3))
+theme_set(theme_minimal(base_size = 12))
+colores <- c("No" = "#277B8F", "Sí" = "#BE613D")
+```
+
+```{r}
+#| label: importar
+covid <- read.csv("covid_19.csv", fileEncoding = "UTF-8", na.strings = c("", "NA"),
+                  check.names = FALSE, stringsAsFactors = FALSE)
+names(covid) <- trimws(names(covid))
+stopifnot(all(c("Presión_arterial_media", "Presión_arterial_media_medida",
+                "desenla_fallecido") %in% names(covid)),
+          all(covid$desenla_fallecido %in% c("No", "Sí")))
+kable(data.frame(
+  Aspecto = c("Registros", "Columnas"),
+  Resultado = c(nrow(covid), ncol(covid))),
+  caption = "Dimensiones de la base covid_19.csv")
+```
+
+### Regla de revisión
+
+Una presión arterial media se considera utilizable solo si su indicador de medición es **Sí** y el valor es mayor que cero. Los registros sin medición figuran con valor cero en el archivo: ese cero **no es una presión real**, por lo que se excluyen del análisis. El archivo original no se modifica.
+
+```{r}
+#| label: depurar
+pam <- covid[["Presión_arterial_media"]]
+medida <- !is.na(covid[["Presión_arterial_media_medida"]]) &
+  trimws(covid[["Presión_arterial_media_medida"]]) == "Sí"
+valida <- medida & is.finite(pam) & pam > 0
+datos <- data.frame(
+  pam = pam[valida],
+  fallecido = factor(covid$desenla_fallecido[valida], levels = c("No", "Sí"))
+)
+kable(data.frame(
+  Situacion = c("Registros totales", "Sin medición de presión (excluidos)",
+                "Registros analizados"),
+  Registros = c(nrow(covid), sum(!valida), nrow(datos))),
+  col.names = c("Situación", "Registros"),
+  caption = "Registros utilizados en el análisis")
+```
+
+Se analizan `r nrow(datos)` de los `r nrow(covid)` registros; `r sum(!valida)` se excluyen por no tener medición de presión arterial media.
+
+## 3. Descripción por grupo
+
+```{r}
+#| label: descriptivo
+grupos <- levels(datos$fallecido)
+resumen <- do.call(rbind, lapply(grupos, function(g) {
+  x <- datos$pam[datos$fallecido == g]
+  data.frame(Grupo = ifelse(g == "Sí", "Fallecido", "No fallecido"),
+             n = length(x), Media = mean(x), DE = sd(x), Mediana = median(x),
+             Q1 = quantile(x, 0.25, names = FALSE), Q3 = quantile(x, 0.75, names = FALSE),
+             Minimo = min(x), Maximo = max(x))
+}))
+kable(resumen, digits = 2, format.args = list(decimal.mark = ","),
+      caption = "Presión arterial media según fallecimiento registrado")
+```
+
+```{r}
+#| label: graf-boxplot
+#| fig-cap: "Presión arterial media según fallecimiento registrado."
+g1 <- ggplot(datos, aes(fallecido, pam, fill = fallecido)) +
+  geom_boxplot(outlier.size = 0.8, alpha = 0.85) +
+  scale_fill_manual(values = colores, guide = "none") +
+  labs(x = "Fallecimiento registrado", y = "Presión arterial media")
+ggsave("grafico_boxplot_pam.png", g1, width = 7, height = 5, dpi = 150)
+g1
+```
+
+```{r}
+#| label: graf-histograma
+#| fig-cap: "Distribución de la presión arterial media en cada grupo."
+g2 <- ggplot(datos, aes(pam, fill = fallecido)) +
+  geom_histogram(bins = 25, color = "white", alpha = 0.9) +
+  facet_wrap(vars(fallecido), ncol = 1, scales = "free_y",
+             labeller = labeller(fallecido = c("No" = "No fallecido", "Sí" = "Fallecido"))) +
+  scale_fill_manual(values = colores, guide = "none") +
+  labs(x = "Presión arterial media", y = "Pacientes")
+ggsave("grafico_histograma_pam.png", g2, width = 7, height = 6, dpi = 150)
+g2
+```
+
+Los gráficos muestran que la distribución de los fallecidos se ubica hacia valores más bajos y con mayor dispersión.
+
+## 4. Comparación de la presión arterial media
+
+Se usan dos pruebas: la **t de Welch** (compara medias sin suponer varianzas iguales) y la **U de Mann-Whitney** (compara las distribuciones sin suponer normalidad). Si ambas coinciden, la conclusión es más sólida.
+
+```{r}
+#| label: pruebas
+welch <- t.test(pam ~ fallecido, data = datos)
+mw <- wilcox.test(pam ~ fallecido, data = datos, conf.int = TRUE, exact = FALSE)
+n1 <- sum(datos$fallecido == "No"); n2 <- sum(datos$fallecido == "Sí")
+m1 <- mean(datos$pam[datos$fallecido == "No"]); m2 <- mean(datos$pam[datos$fallecido == "Sí"])
+s1 <- sd(datos$pam[datos$fallecido == "No"]); s2 <- sd(datos$pam[datos$fallecido == "Sí"])
+d_cohen <- (m1 - m2) / sqrt(((n1 - 1) * s1^2 + (n2 - 1) * s2^2) / (n1 + n2 - 2))
+dif <- m1 - m2
+kable(data.frame(
+  Prueba = c("t de Welch", "U de Mann-Whitney"),
+  Resultado = c(paste0("t = ", numero(unname(welch$statistic)), "; gl = ", numero(unname(welch$parameter), 1)),
+                paste0("W = ", format(unname(mw$statistic), big.mark = ""))),
+  Valor_p = c(valor_p(welch$p.value), valor_p(mw$p.value))),
+  col.names = c("Prueba", "Estadístico", "Valor p"),
+  caption = "Comparación de la presión arterial media entre fallecidos y no fallecidos")
+```
+
+La media fue `r numero(m1)` en no fallecidos y `r numero(m2)` en fallecidos. La diferencia de medias (No fallecido − Fallecido) es `r numero(dif)`, con IC del 95 % de `r numero(welch$conf.int[1])` a `r numero(welch$conf.int[2])`. El tamaño del efecto (d de Cohen) es `r numero(d_cohen)`. El valor p de la t de Welch es `r valor_p(welch$p.value)` y el de Mann-Whitney es `r valor_p(mw$p.value)`: al nivel 0,05 se rechaza la hipótesis nula de igualdad en ambas pruebas.
+
+## 5. Presión arterial media baja (< 70)
+
+Se clasifica a cada paciente según su presión media: menor de 70 o de 70 en adelante, y se compara la proporción de fallecidos.
+
+```{r}
+#| label: categorica
+datos$pam_baja <- factor(ifelse(datos$pam < 70, "PAM < 70", "PAM ≥ 70"),
+                         levels = c("PAM ≥ 70", "PAM < 70"))
+tabla <- table(datos$pam_baja, datos$fallecido)
+pct <- 100 * prop.table(tabla, 1)
+resumen_cat <- data.frame(
+  Grupo = rownames(tabla), Pacientes = rowSums(tabla),
+  Fallecidos = tabla[, "Sí"], Porcentaje = pct[, "Sí"])
+kable(resumen_cat, row.names = FALSE, digits = 1, format.args = list(decimal.mark = ","),
+      col.names = c("Presión media", "Pacientes", "Fallecidos", "% fallecidos"),
+      caption = "Fallecimiento según presión arterial media baja")
+chi <- chisq.test(tabla)
+fisher <- fisher.test(tabla)
+```
+
+```{r}
+#| label: graf-barras
+#| fig-cap: "Porcentaje de fallecidos según presión arterial media baja."
+g3 <- ggplot(resumen_cat, aes(Grupo, Porcentaje)) +
+  geom_col(fill = "#BE613D", width = 0.6) +
+  geom_text(aes(label = paste0(numero(Porcentaje, 1), " %")), vjust = -0.4) +
+  scale_y_continuous(limits = c(0, 100)) +
+  labs(x = NULL, y = "Fallecidos (%)")
+ggsave("grafico_pam_menor70.png", g3, width = 6, height = 5, dpi = 150)
+g3
+```
+
+Entre los pacientes con PAM menor de 70, falleció el `r numero(resumen_cat$Porcentaje[2], 1)` %; entre los de 70 o más, el `r numero(resumen_cat$Porcentaje[1], 1)` %. La prueba de chi-cuadrado da p `r valor_p(chi$p.value)`. La razón de odds (OR) de fallecer con PAM menor de 70 frente a 70 o más es `r numero(unname(fisher$estimate))`, con IC del 95 % de `r numero(fisher$conf.int[1])` a `r numero(fisher$conf.int[2])` (prueba exacta de Fisher). La OR no es un riesgo relativo.
+
+## 6. Conclusiones
+
+1.  Se analizaron `r nrow(datos)` pacientes con presión arterial media medida; `r sum(!valida)` registros sin medición se excluyeron y no se trataron como ceros reales.
+2.  Los pacientes fallecidos tuvieron una presión arterial media menor (`r numero(m2)`) que los no fallecidos (`r numero(m1)`), con diferencia significativa en la t de Welch (p `r valor_p(welch$p.value)`) y en Mann-Whitney (p `r valor_p(mw$p.value)`).
+3.  Una presión media menor de 70 se asoció con una mayor proporción de fallecidos (OR `r numero(unname(fisher$estimate))`).
+4.  **Limitaciones:** es una asociación observacional; no se ajustó por edad, comorbilidades ni gravedad; se desconoce en qué momento se midió la presión; y la exclusión de los registros sin medición podría afectar los resultados. No se puede afirmar que la presión baja cause el fallecimiento.
+
+## 7. Fuente
+
+- Base asignada al grupo 07: `covid_19.csv`, conservada sin modificaciones.
